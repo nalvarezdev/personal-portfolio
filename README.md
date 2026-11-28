@@ -44,20 +44,6 @@ cd portfolio
 
 Open `index.html` in your browser, or serve the folder with an extension such as Live Server in Visual Studio Code.
 
-## Project structure
-
-```
-portfolio/
-├── index.html      Main page with all sections
-├── css/            Stylesheets
-├── js/             Scripts
-├── img/            Images used by the website
-├── docs/
-│   └── img/        Screenshots used in this README
-├── LICENSE
-└── README.md
-```
-
 ## Browser support
 
 Tested on [Chrome, Firefox, Edge...].
