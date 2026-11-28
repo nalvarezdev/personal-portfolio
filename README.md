@@ -10,8 +10,7 @@ Personal portfolio website of Nicolás Álvarez, a first-year Web Application De
 
 | Project | Description | Technologies |
 |---|---|---|
-| https://github.com/wellm3id08/MomentumBaby | Web app that generates a random baby name based on the parameters you choose, helping parents who can't agree on one. | ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) |
+| https://github.com/wellm3id08/MomentumBaby | Web app that generates a random baby name based on the parameters you choose, helping parents who can't agree on one. | HTML5, CSS3 |
 | [Project name](link) | [One sentence: what it does] | [Stack] |
 | [Project name](link) | [One sentence: what it does] | [Stack] |
 
