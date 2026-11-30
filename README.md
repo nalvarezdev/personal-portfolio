@@ -31,7 +31,10 @@ Personal portfolio website of Nicolás Álvarez, a first-year Web Application De
 
 ## Status
 
-[Complete / In progress]. [If in progress: what is done and what is still pending.]
+[In progress]. 
+
+1- Nav bar html
+
 
 ## Getting started
 
