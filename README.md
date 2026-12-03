@@ -2,7 +2,7 @@
 
 Personal portfolio website of Nicolás Álvarez, a first-year Web Application Development student. It presents the projects I have built, the technologies I have used and how to contact me.
 
-**Live site:** https://nalvarezdev.github.io/personal-protfolio/
+**Live site:** https://nalvarezdev.github.io/personal-portfolio/
 
 ![Home page of the portfolio](docs/img/home.png)
 
