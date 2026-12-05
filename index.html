@@ -4,73 +4,275 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Personal portfolio of Nicolás Álvarez, a first-year Web Application Development student in Seville.">
+    <meta name="theme-color" content="#F5F6F8">
+    <title>Nicolás Álvarez | Web development student</title>
+    <script>
+        (function () {
+            const root = document.documentElement;
+            let theme = null;
+            try {
+                theme = localStorage.getItem("portfolio-theme");
+            } catch (error) {
+                theme = null;
+            }
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            root.dataset.theme = theme;
+            root.classList.add("js");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Unbounded:wght@300..800&display=swap">
     <link rel="stylesheet" href="style.css">
-    <title>Personal portfolio | nalvarezdev</title>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-    <header class="site-header">
-        <nav class="navbar" aria-label="Main navigation">
-            <a href="#inicio" class="navbar__brand">N</a>
-            <ul class="navbar__links">
-                <li><a href="#proyectos">Projects</a></li>
-                <li><a href="#tecnologias">Technologies</a></li>
-                <li><a href="#sobre-mi">About</a></li>
-                <li><a href="#contacto">Contact</a></li>
-            </ul>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <a href="#main" class="skip-link" data-i18n="ui.skip">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+        <nav class="navbar container" data-i18n-attrs="aria-label:ui.nav" aria-label="Main navigation">
+            <a href="#home" class="navbar__brand" data-i18n-attrs="aria-label:ui.brand" aria-label="Back to top">N</a>
+            <div class="navbar__right">
+                <ul class="navbar__links" id="nav-links">
+                    <li><a href="#projects" data-i18n="nav.work">Work</a></li>
+                    <li><a href="#journey" data-i18n="nav.journey">Journey</a></li>
+                    <li><a href="#technologies" data-i18n="nav.tech">Tech</a></li>
+                    <li><a href="#about" data-i18n="nav.about">About</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+                <div class="navbar__tools">
+                    <button type="button" class="icon-button" id="language-toggle">ES</button>
+                    <button type="button" class="icon-button" id="theme-toggle">
+                        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41">
+                            </path>
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                        </svg>
+                    </button>
+                    <button type="button" class="icon-button navbar__toggle" id="menu-toggle" aria-expanded="false"
+                        aria-controls="nav-links">
+                        <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 7h16M4 12h16M4 17h16"></path>
+                        </svg>
+                        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6L6 18"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </nav>
     </header>
-    <main>
-        <section class="hero">
-            <div class="hero__container">
-                <div class="hero__content">
-                    <p class="hero__introduction">Hi, I'm nalvarezdev</p>
-                    <h1 class="hero__title">Development & Web student</h1>
-                    <p class="hero__description">
-                        I'm a first year student of Web Application Development in Seville, turning ideas into funcional
-                        and accesible web applications.
-                    </p>
-                    <div class="hero__actions">
-                        <a href="#proyectos" class="btn btn--primary">My creations</a>
-                        <a href="#contacto" class="btn btn--secondary">Contact Me</a>
-                    </div>
-                </div>
 
-                <figure class="hero__img">
-                    <img src="recursos/imagen_foto_hero.png" alt="Code preview">
-                </figure>
+    <main id="main">
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero__grid">
+                    <div class="hero__content">
+                        <p class="hero__introduction" data-i18n="hero.intro">Hi, I'm Nicolás</p>
+                        <h1 class="hero__title" id="hero-title" data-i18n="hero.title">Web development student</h1>
+                        <p class="hero__description" data-i18n="hero.description">
+                            I'm a first year student of Web Application Development in Seville, turning ideas into
+                            functional and accessible web applications.
+                        </p>
+                        <div class="hero__actions">
+                            <a href="#projects" class="btn btn--primary" data-i18n="hero.work">See my work</a>
+                            <a href="#contact" class="btn btn--secondary" data-i18n="hero.contact">Contact me</a>
+                        </div>
+                    </div>
+
+                    <figure class="hero__media">
+                        <img src="recursos/imagen_foto_hero.png" alt="Code preview" data-i18n-attrs="alt:hero.imageAlt">
+                    </figure>
+                </div>
             </div>
         </section>
-        <section id="proyectos" class="proyectos">
-            <div class="proyectos__container">
-                <h2 class="proyectos__title">Projects</h2>
-                <div class="projects__grid">
-                    <article class="project-card">
-                        <div class="project-card__content">
-                            <h3 class="project-card__title">MomentumBaby</h3>
-                            <p class="project-card__description">Web app that generates a random baby name based on the
-                                parameters you choose, helping parents who can't agree on one.</p>
-                            <ul class="project-card__tags">
-                                <li><img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"
-                                        alt="HTML5"></li>
-                                <li><img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white"
-                                        alt="CSS3"></li>
-                            </ul>
-                            <div class="project-card__img">
-                                figure.
-                            </div>
-                            <div class="projects-card__links">
-                                <a href="https://wellm3id08.github.io/MomentumBaby/" target="_blank" rel="noopener">Live
-                                    Demo</a>
-                                <a href="https://github.com/wellm3id08/MomentumBaby" target="_blank" rel="noopener">Git
-                                    Hub</a>
-                            </div>
+
+        <section id="projects" class="section" aria-labelledby="projects-title">
+            <div class="container">
+                <div class="section__header">
+                    <h2 id="projects-title" class="section__title" data-i18n="projects.title">Selected work</h2>
+                </div>
+
+                <div class="filters" id="project-filters" role="group" data-i18n-attrs="aria-label:projects.filterLabel"
+                    hidden></div>
+                <div class="projects__list" id="projects-list"></div>
+            </div>
+        </section>
+
+        <section id="journey" class="section" aria-labelledby="journey-title">
+            <div class="container">
+                <div class="section__header">
+                    <h2 id="journey-title" class="section__title" data-i18n="journey.title">Studies and achievements
+                    </h2>
+                </div>
+
+                <ul class="milestones">
+                    <li class="milestone">
+                        <p class="milestone__type" data-i18n="journey.studies.type">Studies</p>
+                        <div class="milestone__content">
+                            <h3 class="milestone__title" data-i18n="journey.studies.title">Web Application Development
+                            </h3>
+                            <p class="milestone__description" data-i18n="journey.studies.text">
+                                First year. Subjects include programming, databases, markup languages and computer
+                                systems.
+                            </p>
                         </div>
-                    </article>
+                    </li>
+                    <li class="milestone">
+                        <p class="milestone__type" data-i18n="journey.competition.type">Competition</p>
+                        <div class="milestone__content">
+                            <h3 class="milestone__title" data-i18n="journey.competition.title">AWS GameDay National
+                                Championship 2026</h3>
+                            <p class="milestone__description" data-i18n="journey.competition.text">
+                                Took part with a team of classmates, solving cloud challenges on AWS.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="milestone">
+                        <p class="milestone__type" data-i18n="journey.certificate.type">Certificate</p>
+                        <div class="milestone__content">
+                            <h3 class="milestone__title" data-i18n="journey.certificate.title">Cambridge English B1
+                            </h3>
+                            <p class="milestone__description" data-i18n="journey.certificate.text">
+                                Certified level B1 in English.
+                            </p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="technologies" class="section" aria-labelledby="technologies-title">
+            <div class="container">
+                <div class="section__header">
+                    <h2 id="technologies-title" class="section__title" data-i18n="tech.title">Technologies</h2>
+                </div>
+
+                <ul class="tech-list">
+                    <li class="tech-item">HTML5</li>
+                    <li class="tech-item">CSS3</li>
+                    <li class="tech-item">JavaScript</li>
+                    <li class="tech-item">Java</li>
+                    <li class="tech-item">Git</li>
+                    <li class="tech-item">GitHub</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container">
+                <div class="section__header">
+                    <h2 id="about-title" class="section__title" data-i18n="about.title">About me</h2>
+                </div>
+
+                <div class="about">
+                    <div class="about__text">
+                        <p data-i18n="about.p1">
+                            I'm Nicolás, a first year student of Web Application Development in Seville. In high school
+                            I took the science and technology track, and now I'm learning how websites are built from
+                            the ground up.
+                        </p>
+                        <p data-i18n="about.p2">
+                            I build my own projects to study. I like to understand how each part works before I move
+                            on, and I want my pages to look professional and work properly, so I keep improving this
+                            portfolio as I learn.
+                        </p>
+                    </div>
+                    <dl class="about__facts">
+                        <div class="about__fact">
+                            <dt data-i18n="about.location">Location</dt>
+                            <dd data-i18n="about.locationValue">Seville, Spain</dd>
+                        </div>
+                        <div class="about__fact">
+                            <dt data-i18n="about.studying">Studying</dt>
+                            <dd data-i18n="about.studyingValue">Web Application Development</dd>
+                        </div>
+                        <div class="about__fact">
+                            <dt data-i18n="about.english">English</dt>
+                            <dd>Cambridge B1</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="contact">
+                    <div class="contact__intro">
+                        <h2 id="contact-title" class="contact__title" data-i18n="contact.title">Got a project or an
+                            opportunity? Write to me.</h2>
+                        <div class="contact__actions">
+                            <button type="button" class="btn btn--primary" id="copy-email" data-i18n="contact.copy">Copy
+                                email</button>
+                            <a href="https://github.com/nalvarezdev" class="btn btn--secondary btn--external"
+                                target="_blank" rel="noopener" data-i18n="contact.github">GitHub profile</a>
+                        </div>
+                    </div>
+
+                    <form class="form" id="contact-form" novalidate>
+                        <div class="form__field">
+                            <label class="form__label" for="contact-name" data-i18n="form.name">Name</label>
+                            <input class="form__control" id="contact-name" name="name" type="text" autocomplete="name"
+                                aria-describedby="contact-name-error">
+                            <p class="form__error" id="contact-name-error"></p>
+                        </div>
+                        <div class="form__field">
+                            <label class="form__label" for="contact-email" data-i18n="form.email">Email</label>
+                            <input class="form__control" id="contact-email" name="email" type="email"
+                                autocomplete="email" aria-describedby="contact-email-error">
+                            <p class="form__error" id="contact-email-error"></p>
+                        </div>
+                        <div class="form__field">
+                            <label class="form__label" for="contact-message" data-i18n="form.message">Message</label>
+                            <textarea class="form__control" id="contact-message" name="message" rows="5"
+                                aria-describedby="contact-message-error"></textarea>
+                            <p class="form__error" id="contact-message-error"></p>
+                        </div>
+                        <button type="submit" class="btn btn--primary" data-i18n="form.send">Send message</button>
+                        <p class="form__status" id="form-status" role="status"></p>
+                    </form>
                 </div>
             </div>
         </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="site-footer__text">&copy; <span id="year">2026</span> Nicolás Álvarez</p>
+        </div>
+    </footer>
+
+    <button type="button" class="back-to-top" id="back-to-top" data-i18n-attrs="aria-label:ui.backToTop"
+        aria-label="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <dialog class="lightbox" id="lightbox">
+        <button type="button" class="icon-button lightbox__close" id="lightbox-close"
+            data-i18n-attrs="aria-label:lightbox.close" aria-label="Close image">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+        </button>
+        <img class="lightbox__image" id="lightbox-image" src="" alt="">
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 
 </html>
