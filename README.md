@@ -1,70 +1,35 @@
-# Portfolio
+# 💼 Personal Portfolio
 
-Personal portfolio website of Nicolás Álvarez, a first-year Web Application Development student. It presents the projects I have built, the technologies I have used and how to contact me.
+Personal portfolio website of Nicolás Álvarez, a first-year Web Application Development student based in Seville. It brings together the projects I build while I learn, with links to the live demo and the source code of each one.
 
-**Live site:** https://nalvarezdev.github.io/personal-portfolio/
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
-![Home page of the portfolio](docs/img/home.png)
+🌐 **Live site:** https://nalvarezdev.github.io/personal-portfolio/
 
-## Featured projects
+![Hero section of the portfolio](recursos/imagen_foto_hero.png)
 
-| Project | Description | Technologies |
-|---|---|---|
-| https://github.com/wellm3id08/MomentumBaby | Web app that generates a random baby name based on the parameters you choose, helping parents who can't agree on one. | HTML5, CSS3 |
-| [Project name](link) | [One sentence: what it does] | [Stack] |
-| [Project name](link) | [One sentence: what it does] | [Stack] |
+## ✨ Features
 
-## Screenshots
+- 🧭 Sticky navigation bar with anchor links and smooth scrolling.
+- 👋 Hero section with a short introduction and two calls to action.
+- 🗂️ Project cards with stack badges, a live demo link and a link to the source code.
+- 📱 Responsive layout built with CSS Grid and fluid sizes, from mobile to desktop.
+- 🌙 Dark theme driven by CSS custom properties (colors, type scale and spacing defined as design tokens).
+- ♿ Reduced motion respected for users who ask for it in their system settings.
 
-| Desktop | Mobile |
-|---|---|
-| ![Projects section on desktop](docs/img/projects-desktop.png) | ![Portfolio on a mobile device](docs/img/mobile.png) |
+## 🚀 Featured projects
 
-## Built with
+| Project | Description | Stack | Links |
+|---|---|---|---|
+| 👶 MomentumBaby | Web app that generates a random baby name from the parameters you choose, for parents who can't agree on one. | HTML5, CSS3 | [Demo](https://wellm3id08.github.io/MomentumBaby/) · [Code](https://github.com/wellm3id08/MomentumBaby) |
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+More projects will be added as I finish them.
 
-## Status
+## 🛠️ Built with
 
-[In progress]. 
+Plain HTML and CSS. There is no framework, no build step and no dependencies to install.
 
-1- Nav bar html
-
-
-## Getting started
-
-No installation or build step is required.
-
-```bash
-git clone https://github.com/nalvarezdev/portfolio.git
-cd portfolio
-```
-
-Open `index.html` in your browser, or serve the folder with an extension such as Live Server in Visual Studio Code.
-
-## Browser support
-
-Tested on [Chrome, Firefox, Edge...].
-
-## Deployment
-
-The site is published with GitHub Pages from the `main` branch, root folder. All asset paths are relative so the site works from the repository subpath.
-
-## Accessibility and quality
-
-- HTML validated with the W3C Markup Validation Service.
-- Semantic elements and descriptive `alt` text on images.
-- Responsive layout for desktop and mobile.
-
-## Contact
-
-- Email: nicolasalvareztrabajo@gmail.com
-
-## License
-
-Released under the [MIT License](LICENSE).
+- **HTML5** for the structure, using semantic elements (`header`, `nav`, `main`, `section`, `article`).
+- **CSS3** organized with cascade layers (`reset`, `base`, `layout`,
