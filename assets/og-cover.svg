@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Nicolás Álvarez — Curious by design</title>
+  <desc id="desc">Editorial portfolio cover with a route chart and a clear commercial aircraft silhouette.</desc>
+  <defs><pattern id="cover-grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#999184" stroke-opacity=".18"/></pattern></defs>
+  <rect width="1200" height="630" fill="#eee9df"/>
+  <rect width="1200" height="630" fill="url(#cover-grid)"/>
+  <path d="M0 494H1200M760 0V630" stroke="#bdb5a8" stroke-width="1"/>
+  <text x="72" y="106" font-family="monospace" font-size="18" letter-spacing="5" fill="#b94b32">NICOLÁS ÁLVAREZ / PORTFOLIO</text>
+  <text x="68" y="285" font-family="Arial,sans-serif" font-weight="800" font-size="120" letter-spacing="-7" fill="#17191b">CURIOUS BY</text>
+  <text x="68" y="405" font-family="Arial,sans-serif" font-weight="800" font-size="120" letter-spacing="-7" fill="#e96545">DESIGN.</text>
+  <text x="74" y="556" font-family="monospace" font-size="18" letter-spacing="2.8" fill="#656a68">WEB APPLICATION DEVELOPMENT / SEVILLE, ES</text>
+  <g transform="translate(965 280)">
+    <circle r="205" fill="none" stroke="#4b7f8a" stroke-width="2" stroke-dasharray="4 12"/>
+    <circle r="150" fill="none" stroke="#969084" stroke-width="1" stroke-dasharray="2 10"/>
+    <path d="M-265 170C-160 135-110 80-30 48S90-45 245-175" fill="none" stroke="#e96545" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 13"/>
+    <g transform="translate(0 0) rotate(42) scale(.76)">
+      <path d="M0-106C9-94 10-63 10-36L13 69 50 91V102L9 87 0 95-9 87-50 102V91L-13 69-10-36C-10-63-9-94 0-106Z" fill="#17191b"/>
+      <path d="M-10-18L-155 35V50L-10 12 0 7 10 12 155 50V35L10-18Z" fill="#17191b"/>
+      <path d="M-8 67L-65 86V98L-8 82 0 87 8 82 65 98V86L8 67Z" fill="#17191b"/>
+      <g fill="#eee9df" stroke="#17191b" stroke-width="2">
+        <ellipse cx="-67" cy="30" rx="10" ry="20"/>
+        <ellipse cx="67" cy="30" rx="10" ry="20"/>
+      </g>
+      <path d="M0-92V79M-3-60H3M-3-48H3M-3-36H3M-3-24H3M-3-12H3M-3 0H3M-3 12H3M-3 24H3M-3 36H3" fill="none" stroke="#eee9df" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <circle cx="-265" cy="170" r="8" fill="#e96545"/><circle cx="245" cy="-175" r="8" fill="#4b7f8a"/>
+  </g>
+</svg>

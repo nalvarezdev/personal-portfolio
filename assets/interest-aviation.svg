@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" role="img" aria-labelledby="title desc">
+  <title id="title">Commercial aviation study</title>
+  <desc id="desc">A passenger airliner viewed from above, following a measured curved route above a simplified runway grid.</desc>
+  <rect width="360" height="190" rx="10" fill="#e4ded2"/>
+  <path d="M0 142H360M24 0V190M336 0V190" stroke="#9b9589" stroke-opacity=".35" stroke-dasharray="2 7"/>
+  <path d="M20 124C78 114 91 45 158 54S264 103 339 27" fill="none" stroke="#4b7f8a" stroke-width="2" stroke-dasharray="3 7" class="flight-route"/>
+  <circle cx="158" cy="54" r="13" fill="none" stroke="#e96545" stroke-opacity=".65" class="route-pulse"/>
+  <circle cx="158" cy="54" r="4" fill="#e96545"/>
+  <g transform="translate(220 91) rotate(15) scale(.56)">
+<g class="aircraft-float">
+      <path d="M0-76C6-68 7-50 7-30L9 39 23 54V61L7 53 0 57-7 53-23 61V54L-9 39-7-30C-7-50-6-68 0-76Z" fill="#253032"/>
+      <path d="M-7-18L-112 14V24L-7 3 0 0 7 3 112 24V14L7-18Z" fill="#253032"/>
+      <path d="M-7 38L-36 51V58L-7 51 0 54 7 51 36 58V51L7 38Z" fill="#253032"/>
+      <g fill="#e4ded2" stroke="#253032" stroke-width="1.5">
+        <ellipse cx="-48" cy="10" rx="7" ry="14"/>
+        <ellipse cx="48" cy="10" rx="7" ry="14"/>
+      </g>
+      <path d="M0-62V42" stroke="#a9b5ad" stroke-width="1.4" stroke-dasharray="2 4"/>
+      <path d="M-2-42H2M-2-34H2M-2-26H2M-2-18H2M-2-10H2M-2-2H2M-2 6H2M-2 14H2M-2 22H2" stroke="#a9b5ad" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M0-70V-55" stroke="#e96545" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g fill="#5f665f" font-family="monospace" font-size="8" letter-spacing="1.1">
+    <text x="18" y="20">FLIGHT PATH / 001</text>
+    <text x="342" y="174" text-anchor="end">COMMERCIAL AVIATION</text>
+  </g>
+  <style>
+    .flight-route { animation:route-dash 14s linear infinite; }
+    .aircraft-float { animation:plane-hover 6s ease-in-out infinite; }
+    .route-pulse { transform-box:fill-box; transform-origin:center; animation:pulse 2.8s ease-out infinite; }
+    @keyframes route-dash { to { stroke-dashoffset:-120; } }
+    @keyframes plane-hover { 0%,100% { translate:0 0; } 50% { translate:0 -3px; } }
+    @keyframes pulse { to { transform:scale(1.9); opacity:0; } }
+    @media(prefers-reduced-motion:reduce) { .flight-route,.aircraft-float,.route-pulse { animation:none!important; } }
+  </style>
+</svg>

@@ -1,278 +1,331 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Personal portfolio of Nicolás Álvarez, a first-year Web Application Development student in Seville.">
-    <meta name="theme-color" content="#F5F6F8">
-    <title>Nicolás Álvarez | Web development student</title>
-    <script>
-        (function () {
-            const root = document.documentElement;
-            let theme = null;
-            try {
-                theme = localStorage.getItem("portfolio-theme");
-            } catch (error) {
-                theme = null;
-            }
-            if (theme !== "light" && theme !== "dark") {
-                theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-            }
-            root.dataset.theme = theme;
-            root.classList.add("js");
-        })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Unbounded:wght@300..800&display=swap">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nicolás Álvarez — Web Application Development student building thoughtful, functional web experiences in Seville, Spain.">
+  <meta name="theme-color" content="#eee9df">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nicolás Álvarez — Curious by design">
+  <meta property="og:description" content="A portfolio about building, learning and making ideas move.">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <title>Nicolás Álvarez — Curious by design</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('portfolio-theme');
+        const language = localStorage.getItem('portfolio-language');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        if (language === 'es' || language === 'en') document.documentElement.lang = language;
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects/momentumbaby/experience.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-    <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="scroll-meter" aria-hidden="true"><span id="scroll-meter-fill"></span></div>
+  <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
 
-    <a href="#main" class="skip-link" data-i18n="ui.skip">Skip to content</a>
+  <header class="topbar" id="topbar">
+    <a class="wordmark" href="#home" aria-label="Nicolás Álvarez — back to top"><span>N</span><i>.</i></a>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#work"><small>01</small><span data-i18n="navWork">Work</span></a>
+      <a href="#logbook"><small>02</small><span data-i18n="navLogbook">Logbook</span></a>
+      <a href="#toolkit"><small>03</small><span data-i18n="navToolkit">Toolkit</span></a>
+      <a href="#about"><small>04</small><span data-i18n="navAbout">About</span></a>
+      <a href="#contact"><small>05</small><span data-i18n="navContact">Contact</span></a>
+      <button class="nav-cv" id="cv-open" type="button"><span data-i18n="navCV">CV</span><span aria-hidden="true">↗</span></button>
+    </nav>
+    <div class="topbar-tools">
+      <button class="tool-button command-trigger" id="command-open" type="button" aria-label="Open command center">
+        <span data-i18n="command">Command</span><kbd>⌘ K</kbd>
+      </button>
+      <button class="tool-button tool-button--square" id="language-toggle" type="button" aria-label="Switch language">ES</button>
+      <button class="tool-button tool-button--square theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2Z"/></svg>
+      </button>
+      <button class="tool-button tool-button--square menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    </div>
+  </header>
 
-    <header class="site-header" id="site-header">
-        <nav class="navbar container" data-i18n-attrs="aria-label:ui.nav" aria-label="Main navigation">
-            <a href="#home" class="navbar__brand" data-i18n-attrs="aria-label:ui.brand" aria-label="Back to top">N</a>
-            <div class="navbar__right">
-                <ul class="navbar__links" id="nav-links">
-                    <li><a href="#projects" data-i18n="nav.work">Work</a></li>
-                    <li><a href="#journey" data-i18n="nav.journey">Journey</a></li>
-                    <li><a href="#technologies" data-i18n="nav.tech">Tech</a></li>
-                    <li><a href="#about" data-i18n="nav.about">About</a></li>
-                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-                </ul>
-                <div class="navbar__tools">
-                    <button type="button" class="icon-button" id="language-toggle">ES</button>
-                    <button type="button" class="icon-button" id="theme-toggle">
-                        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <path
-                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41">
-                            </path>
-                        </svg>
-                        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
-                        </svg>
-                    </button>
-                    <button type="button" class="icon-button navbar__toggle" id="menu-toggle" aria-expanded="false"
-                        aria-controls="nav-links">
-                        <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M4 7h16M4 12h16M4 17h16"></path>
-                        </svg>
-                        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M6 6l12 12M18 6L6 18"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <main id="main">
-        <section id="home" class="hero">
-            <div class="container">
-                <div class="hero__grid">
-                    <div class="hero__content">
-                        <p class="hero__introduction" data-i18n="hero.intro">Hi, I'm Nicolás</p>
-                        <h1 class="hero__title" id="hero-title" data-i18n="hero.title">Web development student</h1>
-                        <p class="hero__description" data-i18n="hero.description">
-                            I'm a first year student of Web Application Development in Seville, turning ideas into
-                            functional and accessible web applications.
-                        </p>
-                        <div class="hero__actions">
-                            <a href="#projects" class="btn btn--primary" data-i18n="hero.work">See my work</a>
-                            <a href="#contact" class="btn btn--secondary" data-i18n="hero.contact">Contact me</a>
-                        </div>
-                    </div>
-
-                    <figure class="hero__media">
-                        <img src="recursos/imagen_foto_hero.png" alt="Code preview" data-i18n-attrs="alt:hero.imageAlt">
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="section" aria-labelledby="projects-title">
-            <div class="container">
-                <div class="section__header">
-                    <h2 id="projects-title" class="section__title" data-i18n="projects.title">Selected work</h2>
-                </div>
-
-                <div class="filters" id="project-filters" role="group" data-i18n-attrs="aria-label:projects.filterLabel"
-                    hidden></div>
-                <div class="projects__list" id="projects-list"></div>
-            </div>
-        </section>
-
-        <section id="journey" class="section" aria-labelledby="journey-title">
-            <div class="container">
-                <div class="section__header">
-                    <h2 id="journey-title" class="section__title" data-i18n="journey.title">Studies and achievements
-                    </h2>
-                </div>
-
-                <ul class="milestones">
-                    <li class="milestone">
-                        <p class="milestone__type" data-i18n="journey.studies.type">Studies</p>
-                        <div class="milestone__content">
-                            <h3 class="milestone__title" data-i18n="journey.studies.title">Web Application Development
-                            </h3>
-                            <p class="milestone__description" data-i18n="journey.studies.text">
-                                First year. Subjects include programming, databases, markup languages and computer
-                                systems.
-                            </p>
-                        </div>
-                    </li>
-                    <li class="milestone">
-                        <p class="milestone__type" data-i18n="journey.competition.type">Competition</p>
-                        <div class="milestone__content">
-                            <h3 class="milestone__title" data-i18n="journey.competition.title">AWS GameDay National
-                                Championship 2026</h3>
-                            <p class="milestone__description" data-i18n="journey.competition.text">
-                                Took part with a team of classmates, solving cloud challenges on AWS.
-                            </p>
-                        </div>
-                    </li>
-                    <li class="milestone">
-                        <p class="milestone__type" data-i18n="journey.certificate.type">Certificate</p>
-                        <div class="milestone__content">
-                            <h3 class="milestone__title" data-i18n="journey.certificate.title">Cambridge English B1
-                            </h3>
-                            <p class="milestone__description" data-i18n="journey.certificate.text">
-                                Certified level B1 in English.
-                            </p>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="technologies" class="section" aria-labelledby="technologies-title">
-            <div class="container">
-                <div class="section__header">
-                    <h2 id="technologies-title" class="section__title" data-i18n="tech.title">Technologies</h2>
-                </div>
-
-                <ul class="tech-list">
-                    <li class="tech-item">HTML5</li>
-                    <li class="tech-item">CSS3</li>
-                    <li class="tech-item">JavaScript</li>
-                    <li class="tech-item">Java</li>
-                    <li class="tech-item">Git</li>
-                    <li class="tech-item">GitHub</li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="about" class="section" aria-labelledby="about-title">
-            <div class="container">
-                <div class="section__header">
-                    <h2 id="about-title" class="section__title" data-i18n="about.title">About me</h2>
-                </div>
-
-                <div class="about">
-                    <div class="about__text">
-                        <p data-i18n="about.p1">
-                            I'm Nicolás, a first year student of Web Application Development in Seville. In high school
-                            I took the science and technology track, and now I'm learning how websites are built from
-                            the ground up.
-                        </p>
-                        <p data-i18n="about.p2">
-                            I build my own projects to study. I like to understand how each part works before I move
-                            on, and I want my pages to look professional and work properly, so I keep improving this
-                            portfolio as I learn.
-                        </p>
-                    </div>
-                    <dl class="about__facts">
-                        <div class="about__fact">
-                            <dt data-i18n="about.location">Location</dt>
-                            <dd data-i18n="about.locationValue">Seville, Spain</dd>
-                        </div>
-                        <div class="about__fact">
-                            <dt data-i18n="about.studying">Studying</dt>
-                            <dd data-i18n="about.studyingValue">Web Application Development</dd>
-                        </div>
-                        <div class="about__fact">
-                            <dt data-i18n="about.english">English</dt>
-                            <dd>Cambridge B1</dd>
-                        </div>
-                    </dl>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section" aria-labelledby="contact-title">
-            <div class="container">
-                <div class="contact">
-                    <div class="contact__intro">
-                        <h2 id="contact-title" class="contact__title" data-i18n="contact.title">Got a project or an
-                            opportunity? Write to me.</h2>
-                        <div class="contact__actions">
-                            <button type="button" class="btn btn--primary" id="copy-email" data-i18n="contact.copy">Copy
-                                email</button>
-                            <a href="https://github.com/nalvarezdev" class="btn btn--secondary btn--external"
-                                target="_blank" rel="noopener" data-i18n="contact.github">GitHub profile</a>
-                        </div>
-                    </div>
-
-                    <form class="form" id="contact-form" novalidate>
-                        <div class="form__field">
-                            <label class="form__label" for="contact-name" data-i18n="form.name">Name</label>
-                            <input class="form__control" id="contact-name" name="name" type="text" autocomplete="name"
-                                aria-describedby="contact-name-error">
-                            <p class="form__error" id="contact-name-error"></p>
-                        </div>
-                        <div class="form__field">
-                            <label class="form__label" for="contact-email" data-i18n="form.email">Email</label>
-                            <input class="form__control" id="contact-email" name="email" type="email"
-                                autocomplete="email" aria-describedby="contact-email-error">
-                            <p class="form__error" id="contact-email-error"></p>
-                        </div>
-                        <div class="form__field">
-                            <label class="form__label" for="contact-message" data-i18n="form.message">Message</label>
-                            <textarea class="form__control" id="contact-message" name="message" rows="5"
-                                aria-describedby="contact-message-error"></textarea>
-                            <p class="form__error" id="contact-message-error"></p>
-                        </div>
-                        <button type="submit" class="btn btn--primary" data-i18n="form.send">Send message</button>
-                        <p class="form__status" id="form-status" role="status"></p>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <p class="site-footer__text">&copy; <span id="year">2026</span> Nicolás Álvarez</p>
+  <main id="main">
+    <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+      <div class="hero-topline mono">
+        <span><i class="live-dot"></i><span data-i18n="heroKicker">DAW STUDENT / PERSONAL ARCHIVE</span></span>
+        <span data-i18n="heroLocation">SEVILLE, ES · 37°23′N</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroIntro">Nicolás Álvarez · Developer in progress</p>
+          <h1 id="hero-title"><span data-i18n="heroLine1">Curious</span><em data-i18n="heroLine2">by design.</em></h1>
+          <p class="hero-description" data-i18n="heroDescription">I build web experiences, take things apart to understand how they work, and turn what I learn into something useful.</p>
+          <div class="hero-actions">
+            <a class="button button--dark magnetic" href="#work"><span data-i18n="heroWork">Explore selected work</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+            <button class="text-action" id="terminal-open" type="button"><span class="terminal-glyph">›_</span><span data-i18n="heroTerminal">Open terminal</span></button>
+          </div>
+          <div class="hero-meta mono">
+            <span>HTML / CSS / JS / JAVA</span>
+            <span data-i18n="heroFootnote">LEARNING BY BUILDING — SINCE DAY ONE</span>
+          </div>
         </div>
-    </footer>
 
-    <button type="button" class="back-to-top" id="back-to-top" data-i18n-attrs="aria-label:ui.backToTop"
-        aria-label="Back to top">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 19V5M5 12l7-7 7 7"></path>
-        </svg>
-    </button>
+        <div class="hero-art" id="hero-art">
+          <div class="hero-art-top mono"><span data-i18n="artTitle">FIG. 01 / A STUDY IN MOTION</span><span class="hero-art-status"><i></i><span data-i18n="systemReady">SYSTEM READY</span></span></div>
+          <img class="flight-map" src="assets/flight-map.svg" alt="A custom navigation chart with a commercial airliner following a route" data-i18n-alt="flightAlt" width="760" height="580" fetchpriority="high">
+          <div class="hero-art-bottom mono"><span>01 / THINK</span><span>02 / MAKE</span><span>03 / REFINE</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom mono"><span data-i18n="scrollCue">SCROLL TO EXPLORE</span><span class="scroll-line"></span><span aria-hidden="true">↓</span><span class="hero-bottom-note" data-i18n="heroNote">No autopilot. Just curiosity.</span></div>
+    </section>
 
-    <dialog class="lightbox" id="lightbox">
-        <button type="button" class="icon-button lightbox__close" id="lightbox-close"
-            data-i18n-attrs="aria-label:lightbox.close" aria-label="Close image">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18"></path>
-            </svg>
-        </button>
-        <img class="lightbox__image" id="lightbox-image" src="" alt="">
-    </dialog>
+    <div class="ticker" aria-label="Build, test, question, refine, repeat">
+      <div class="ticker-track" aria-hidden="true">
+        <span>BUILD <b>✳</b> TEST <b>✳</b> QUESTION <b>✳</b> REFINE <b>✳</b> REPEAT <b>✳</b></span>
+        <span>BUILD <b>✳</b> TEST <b>✳</b> QUESTION <b>✳</b> REFINE <b>✳</b> REPEAT <b>✳</b></span>
+      </div>
+    </div>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <section class="work section-wrap section-block" id="work" aria-labelledby="work-title">
+      <div class="section-heading" data-reveal>
+        <div><p class="section-index mono">01 / THE WORKSHOP</p><h2 id="work-title" data-i18n="workTitle">Selected work<span class="heading-mark">.</span></h2></div>
+        <p class="section-aside" data-i18n="workAside">One documented project so far. Each piece gets its own space, not just another card.</p>
+      </div>
+      <article class="project-feature" data-reveal>
+        <a class="project-visual" href="#project-momentumbaby" data-project-route="momentumbaby" aria-label="Open MomentumBaby case study" data-i18n-aria-label="openProjectAlt" aria-controls="project-host">
+          <div class="project-visual-top mono"><span>PROJECT / 001</span><span>OPEN CASE ↗</span></div>
+          <div class="project-image-wrap"><img src="recursos/momentumbaby.png" alt="MomentumBaby project cover showing the generated name Oliver Finn" loading="lazy"><span class="project-image-corner">MB / 01</span></div>
+          <div class="project-visual-bottom mono"><span>MOMENTUMBABY</span><span>HTML5 / CSS3 / JAVASCRIPT</span></div>
+        </a>
+        <div class="project-details">
+          <div class="project-status mono"><span class="project-status-dot"></span><span data-i18n="projectStatus">LIVE PROJECT</span><span class="project-id">001—A</span></div>
+          <p class="project-kicker mono" data-i18n="projectKicker">A SMALL IDEA WITH A HUMAN PROBLEM</p>
+          <h3>Momentum<span>Baby</span></h3>
+          <p class="project-description" data-i18n="projectDescription">A name generator that turns a difficult decision into a playful moment. Choose your parameters and let a random suggestion break the tie.</p>
+          <div class="project-tags" aria-label="Technologies used">
+            <span><img src="https://skillicons.dev/icons?i=html" alt="" width="18" height="18" loading="lazy" decoding="async">HTML5</span>
+            <span><img src="https://skillicons.dev/icons?i=css" alt="" width="18" height="18" loading="lazy" decoding="async">CSS3</span>
+            <span><img src="https://skillicons.dev/icons?i=js" alt="" width="18" height="18" loading="lazy" decoding="async">JavaScript</span>
+          </div>
+          <div class="project-actions">
+            <a class="button button--accent" href="https://wellm3id08.github.io/MomentumBaby/"><span data-i18n="liveDemo">Live demo</span><span>↗</span></a>
+            <a class="button button--outline" href="https://github.com/wellm3id08/MomentumBaby"><span data-i18n="sourceCode">Source code</span><span>↗</span></a>
+          </div>
+          <a class="case-link" href="#project-momentumbaby" data-project-route="momentumbaby"><span data-i18n="readCase">Enter the project experience</span><span aria-hidden="true">↗</span></a>
+          <div class="project-note mono"><span>CASE FILE / 001</span><span data-i18n="projectNote">Small idea. Clear purpose. Real interaction.</span></div>
+        </div>
+      </article>
+      <div class="work-footer mono"><span data-i18n="workCounter">01 PROJECT DOCUMENTED</span><span data-i18n="workNext">THE NEXT ONE WILL HAVE ITS OWN WORLD ↗</span></div>
+    </section>
+
+    <section class="logbook section-wrap section-block" id="logbook" aria-labelledby="logbook-title">
+      <div class="section-heading" data-reveal>
+        <div><p class="section-index mono">02 / THE LOGBOOK</p><h2 id="logbook-title" data-i18n="logbookTitle">Progress, not polish<span class="heading-mark">.</span></h2></div>
+        <p class="section-aside" data-i18n="logbookAside">The milestones that are part of the journey so far.</p>
+      </div>
+      <div class="logbook-grid">
+        <div class="timeline" id="timeline">
+          <article class="timeline-entry" data-reveal><span class="timeline-entry-number mono">LOG / 01</span><span class="timeline-entry-marker"></span><div class="timeline-entry-content"><p class="timeline-entry-type mono" data-i18n="studyType">STUDIES</p><h3 data-i18n="studyTitle">Web Application Development</h3><p data-i18n="studyText">First-year student. Current subjects include programming, databases, markup languages and computer systems.</p></div></article>
+          <article class="timeline-entry" data-reveal><span class="timeline-entry-number mono">LOG / 02</span><span class="timeline-entry-marker is-orange"></span><div class="timeline-entry-content"><p class="timeline-entry-type mono" data-i18n="awsType">TEAM CHALLENGE</p><h3 data-i18n="awsTitle">AWS GameDay National Championship 2026</h3><p data-i18n="awsText">Took part with a team of classmates, solving cloud challenges on AWS.</p></div></article>
+          <article class="timeline-entry" data-reveal><span class="timeline-entry-number mono">LOG / 03</span><span class="timeline-entry-marker is-blue"></span><div class="timeline-entry-content"><p class="timeline-entry-type mono" data-i18n="englishType">CERTIFICATE</p><h3>Cambridge English B1</h3><p data-i18n="englishText">Certified B1 level in English.</p></div></article>
+        </div>
+        <aside class="logbook-stamp" data-reveal><div class="stamp-ring"><span class="stamp-ring-top mono">CONTINUOUS LEARNING</span><strong>IN<br>PROGRESS</strong><span class="stamp-ring-bottom mono">NO FINAL DESTINATION</span></div><p class="mono" data-i18n="logbookStamp">A record of what I learn, not a list of claims.</p></aside>
+      </div>
+    </section>
+
+    <section class="toolkit section-wrap section-block" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="section-heading" data-reveal>
+        <div><p class="section-index mono">03 / THE TOOLKIT</p><h2 id="toolkit-title" data-i18n="toolkitTitle">Tools of the trade<span class="heading-mark">.</span></h2></div>
+        <p class="section-aside" data-i18n="toolkitAside">The technologies I'm currently learning and using.</p>
+      </div>
+      <div class="toolkit-panel" data-reveal>
+        <div class="toolkit-panel-top mono"><span>DEVELOPMENT STACK / 06</span><span data-i18n="toolkitStatus">CURRENTLY IN USE</span></div>
+        <div class="tool-grid" role="group" aria-label="Select a technology">
+          <button class="tool-tile" type="button" data-tool="HTML5" aria-pressed="false"><span class="tool-number mono">01</span><span class="tool-icon"><img src="https://skillicons.dev/icons?i=html" alt="" width="48" height="48" loading="lazy" decoding="async"></span><strong>HTML5</strong><small>STRUCTURE</small></button>
+          <button class="tool-tile" type="button" data-tool="CSS3" aria-pressed="false"><span class="tool-number mono">02</span><span class="tool-icon"><img src="https://skillicons.dev/icons?i=css" alt="" width="48" height="48" loading="lazy" decoding="async"></span><strong>CSS3</strong><small>LAYOUT &amp; STYLE</small></button>
+          <button class="tool-tile" type="button" data-tool="JavaScript" aria-pressed="false"><span class="tool-number mono">03</span><span class="tool-icon"><img src="https://skillicons.dev/icons?i=js" alt="" width="48" height="48" loading="lazy" decoding="async"></span><strong>JavaScript</strong><small>INTERACTION</small></button>
+          <button class="tool-tile" type="button" data-tool="Java" aria-pressed="false"><span class="tool-number mono">04</span><span class="tool-icon"><img src="https://skillicons.dev/icons?i=java" alt="" width="48" height="48" loading="lazy" decoding="async"></span><strong>Java</strong><small>PROGRAMMING</small></button>
+          <button class="tool-tile" type="button" data-tool="Git" aria-pressed="false"><span class="tool-number mono">05</span><span class="tool-icon"><img src="https://skillicons.dev/icons?i=git" alt="" width="48" height="48" loading="lazy" decoding="async"></span><strong>Git</strong><small>VERSION CONTROL</small></button>
+          <button class="tool-tile" type="button" data-tool="GitHub" aria-pressed="false"><span class="tool-number mono">06</span><span class="tool-icon"><img src="https://skillicons.dev/icons?i=github" alt="" width="48" height="48" loading="lazy" decoding="async"></span><strong>GitHub</strong><small>COLLABORATION</small></button>
+        </div>
+        <div class="tool-detail" id="tool-detail" aria-live="polite"><span class="tool-detail-marker">+</span><span data-i18n="toolDefault">Pick a technology. No inflated skill bars — just the tools I'm working with.</span></div>
+      </div>
+    </section>
+
+    <section class="interests section-wrap section-block" id="about" aria-labelledby="about-title">
+      <div class="interest-intro" data-reveal><p class="section-index mono" data-i18n="signalIndex">SIDE FREQUENCIES / 04</p><h2 id="about-title" data-i18n="signalTitle">Curiosity doesn't stay in one lane.</h2><p data-i18n="signalIntro">The things I like outside the browser often shape the way I look at problems inside it.</p></div>
+      <div class="interest-grid">
+        <article class="interest-card interest-card--aviation" data-reveal>
+          <div class="interest-card-top mono"><span>01 / AVIATION</span><span>FLIGHT SYSTEMS</span></div>
+          <img class="interest-visual" src="assets/interest-aviation.svg" alt="Illustration of a commercial passenger aircraft following a flight path" data-i18n-alt="aviationAlt" width="360" height="190" loading="lazy">
+          <h3 data-i18n="interestAviation">Commercial aviation</h3><p data-i18n="interestAviationText">Routes, aircraft, systems and the engineering behind getting people across the world.</p>
+        </article>
+        <article class="interest-card interest-card--cars" data-reveal>
+          <div class="interest-card-top mono"><span>02 / AUTOMOTIVE</span><span>MECHANICS</span></div>
+          <img class="interest-visual" src="assets/interest-automotive.svg" alt="Illustration of a car with a telemetry trace" data-i18n-alt="automotiveAlt" width="360" height="190" loading="lazy">
+          <h3 data-i18n="interestCars">Automotive</h3><p data-i18n="interestCarsText">The design, mechanics and detail behind machines built to move.</p>
+        </article>
+        <article class="interest-card interest-card--physics" data-reveal>
+          <div class="interest-card-top mono"><span>03 / PHYSICS</span><span>MATHEMATICS</span></div>
+          <img class="interest-visual" src="assets/interest-physics.svg" alt="Mathematical graph with a curve and vector" data-i18n-alt="physicsAlt" width="360" height="190" loading="lazy">
+          <h3 data-i18n="interestPhysics">Physics & mathematics</h3><p data-i18n="interestPhysicsText">Patterns, models and the satisfaction of understanding why something works.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="github-section section-wrap section-block" id="github" aria-labelledby="github-title">
+      <div class="section-heading" data-reveal><div><p class="section-index mono">05 / LIVE TELEMETRY</p><h2 id="github-title" data-i18n="githubTitle">Open-source footprint<span class="heading-mark">.</span></h2></div><a class="section-external mono" href="https://github.com/nalvarezdev">@NALVAREZDEV ↗</a></div>
+      <div class="github-panel" data-reveal>
+        <div class="github-panel-head mono"><span><i class="live-dot"></i><span data-i18n="githubLive">PUBLIC GITHUB DATA</span></span><span id="github-updated" data-i18n="githubLoading">CONNECTING…</span></div>
+        <div class="github-stats" id="github-stats" aria-live="polite"><div><strong>—</strong><span data-i18n="githubRepos">PUBLIC REPOS</span></div><div><strong>—</strong><span data-i18n="githubFollowers">FOLLOWERS</span></div><div><strong>—</strong><span data-i18n="githubSince">MEMBER SINCE</span></div></div>
+        <div class="github-repos"><div class="github-repos-title mono"><span data-i18n="githubRecent">RECENT PUBLIC REPOSITORIES</span><span>↘</span></div><ul id="github-repo-list"><li class="github-empty" data-i18n="githubLoadingRepos">Fetching public repositories…</li></ul></div>
+        <p class="github-foot mono" id="github-footnote" data-i18n="githubFootnote">Live information from GitHub's public API. No made-up activity score.</p>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap section-block" id="contact" aria-labelledby="contact-title">
+      <div class="contact-heading" data-reveal><p class="section-index mono">06 / OPEN CHANNEL</p><h2 id="contact-title"><span data-i18n="contactLine1">Have something</span><br><span data-i18n="contactLine2">in mind</span><span class="heading-mark">?</span></h2><p data-i18n="contactText">A project, an opportunity, a question or just a good conversation. My inbox is open.</p><div class="contact-coordinates mono"><span>EMAIL /</span><a href="mailto:nicolasalvareztrabajo@gmail.com">nicolasalvareztrabajo@gmail.com</a></div></div>
+      <form class="contact-form" id="contact-form" action="https://formsubmit.co/ajax/nicolasalvareztrabajo@gmail.com" method="POST" novalidate data-reveal>
+        <input type="hidden" name="_subject" value="Portfolio contact — Nicolás Álvarez">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-topline mono"><span data-i18n="formHeading">SEND A TRANSMISSION</span><span>FORM / 001</span></div>
+        <label class="form-field"><span data-i18n="formName">Your name</span><input name="name" id="contact-name" type="text" autocomplete="name" required minlength="2" placeholder="Jane Doe" data-i18n-placeholder="placeholderName"></label>
+        <label class="form-field"><span data-i18n="formEmail">Your email</span><input name="email" id="contact-email" type="email" autocomplete="email" required placeholder="jane@example.com" data-i18n-placeholder="placeholderEmail"></label>
+        <label class="form-field"><span data-i18n="formMessage">Message</span><textarea name="message" id="contact-message" rows="4" required minlength="10" placeholder="Tell me what you're thinking…" data-i18n-placeholder="placeholderMessage"></textarea></label>
+        <div class="form-bottom"><button class="button button--dark form-submit" type="submit"><span data-i18n="formSend">Send message</span><span>↗</span></button><span class="form-status mono" id="form-status" role="status" aria-live="polite" data-i18n="formPrivacy">Your details are only used to reply to this message.</span></div>
+        <p class="form-service-note" data-i18n="formService">First-time FormSubmit activation may be required.</p>
+      </form>
+    </section>
+  </main>
+
+  <div id="project-host" hidden aria-label="Project experience"></div>
+
+  <template id="momentumbaby-template">
+<div class="project-experience" lang="en">
+<a class="skip-link" data-i18n="skip" href="#project-case-main">Skip to content</a>
+<div aria-hidden="true" class="reading-progress"><span id="project-reading-progress-fill"></span></div>
+<header class="case-nav">
+<a class="back-link" data-project-back="true" href="#work"><span aria-hidden="true">←</span><span data-i18n="back">Back to portfolio</span></a>
+<span class="case-nav-label mono">NICOLÁS ÁLVAREZ <i>/</i> PROJECT 001</span>
+<button aria-label="Switch language" class="language-toggle" id="project-language-toggle" type="button">ES</button>
+</header>
+<main id="project-case-main">
+<section aria-labelledby="case-title" class="case-hero">
+<div class="case-hero-copy">
+<p class="case-kicker mono"><span class="kicker-dot"></span><span data-i18n="kicker">PROJECT 001 / WEB EXPERIMENT</span></p>
+<h1 id="case-title">Momentum<span>Baby</span><sup>↗</sup></h1>
+<p class="case-lede" data-i18n="lede">Two people. One name. A lot of opinions. A playful little tool to get the conversation moving.</p>
+<div class="case-hero-actions">
+<a class="action action--primary" href="https://wellm3id08.github.io/MomentumBaby/"><span data-i18n="live">Try the live project</span><span>↗</span></a>
+<a class="action action--secondary" href="https://github.com/wellm3id08/MomentumBaby"><span data-i18n="source">Explore source code</span><span>↗</span></a>
+</div>
+<div class="case-meta mono">
+  <span class="case-tech"><img src="https://skillicons.dev/icons?i=html" alt="" width="22" height="22" loading="lazy" decoding="async">HTML5</span>
+  <span class="case-tech"><img src="https://skillicons.dev/icons?i=css" alt="" width="22" height="22" loading="lazy" decoding="async">CSS3</span>
+  <span class="case-tech"><img src="https://skillicons.dev/icons?i=js" alt="" width="22" height="22" loading="lazy" decoding="async">JavaScript</span>
+  <span data-i18n="metaType">NAME GENERATOR</span>
+</div>
+</div>
+<div class="case-hero-art" data-case-reveal="">
+<div class="art-orbit art-orbit--one"></div><div class="art-orbit art-orbit--two"></div>
+<div class="art-sticker sticker-top mono" data-i18n="stickerTop">THE NAME GAME</div>
+<div class="art-sticker sticker-bottom mono" data-i18n="stickerBottom">A LITTLE LESS DEBATE</div>
+<figure class="app-cover"><img alt="MomentumBaby cover showing the generated name Oliver Finn" src="recursos/momentumbaby.png"/><figcaption class="mono"><span>APP SNAPSHOT / 001</span><span>OLIVER FINN</span></figcaption></figure>
+<span class="art-spark art-spark--one">✳</span><span class="art-spark art-spark--two">✳</span>
+</div>
+<div class="hero-side-note mono">A SMALL PROJECT<br/>WITH A BIG DECISION</div>
+<div class="hero-bottom mono"><span>SCROLL TO EXPLORE</span><span class="hero-bottom-line"></span><span>↓</span></div>
+</section>
+<div aria-hidden="true" class="case-marquee">
+  <div class="case-marquee-track">
+    <div class="case-marquee-group">
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+    </div>
+    <div class="case-marquee-group" aria-hidden="true">
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+      <span>LESS DEBATE <b>✳</b> MORE POSSIBILITIES <b>✳</b> ONE NAME AT A TIME <b>✳</b></span>
+    </div>
+  </div>
+</div>
+<section class="case-section premise" data-case-reveal="">
+<div class="section-stamp mono"><span>01</span><span data-i18n="premiseStamp">THE PREMISE</span></div>
+<div class="premise-copy"><p class="section-eyebrow mono" data-i18n="premiseEyebrow">A HUMAN-SIZED PROBLEM</p><h2 data-i18n="premiseTitle">Choosing a name should feel like a beginning, not a negotiation.</h2><p data-i18n="premiseText">MomentumBaby approaches the decision with a simple idea: let people set their preferences and bring a random suggestion into the conversation.</p><div aria-hidden="true" class="premise-orbit"><span>MB</span><i></i><i></i><i></i></div></div>
+</section>
+<section class="case-section flow-section" data-case-reveal="">
+<div class="section-stamp mono"><span>02</span><span data-i18n="flowStamp">HOW IT WORKS</span></div>
+<div class="flow-content"><p class="section-eyebrow mono" data-i18n="flowEyebrow">THREE SIMPLE MOVES</p><div class="flow-steps">
+<article class="flow-step"><span class="step-number">01</span><div><h3 data-i18n="stepOneTitle">Set the parameters</h3><p data-i18n="stepOneText">Choose the preferences that will guide the suggestion.</p></div><span class="step-symbol">＋</span></article>
+<article class="flow-step"><span class="step-number">02</span><div><h3 data-i18n="stepTwoTitle">Generate a name</h3><p data-i18n="stepTwoText">The app produces a random name based on the selected options.</p></div><span class="step-symbol">↗</span></article>
+<article class="flow-step"><span class="step-number">03</span><div><h3 data-i18n="stepThreeTitle">Start a conversation</h3><p data-i18n="stepThreeText">Use the result as a new possibility to discuss together.</p></div><span class="step-symbol">♡</span></article>
+</div></div>
+</section>
+<section class="quote-band" data-case-reveal=""><p class="mono" data-i18n="quoteKicker">THE IDEA IN ONE LINE</p><h2 data-i18n="quote">A random name can be the start of a very good conversation.</h2><span class="quote-star">✳</span></section>
+<section class="case-section build-section" data-case-reveal="">
+<div class="section-stamp mono"><span>03</span><span data-i18n="buildStamp">BUILD NOTES</span></div>
+<div class="build-content"><p class="section-eyebrow mono" data-i18n="buildEyebrow">THE PROJECT, WITHOUT THE FLUFF</p><h2 data-i18n="buildTitle">A focused web experiment.</h2><p class="build-intro" data-i18n="buildText">The scope is deliberately clear: a browser-based experience that accepts user-selected parameters and returns a random baby-name suggestion.</p>
+<dl class="build-facts"><div><dt class="mono" data-i18n="factType">PROJECT TYPE</dt><dd data-i18n="factTypeValue">Interactive web application</dd></div><div><dt class="mono" data-i18n="factPurpose">PURPOSE</dt><dd data-i18n="factPurposeValue">Random baby-name generation</dd></div><div><dt class="mono" data-i18n="factStack">TECHNOLOGIES</dt><dd class="build-tech-list">
+  <span><img src="https://skillicons.dev/icons?i=html" alt="" width="22" height="22" loading="lazy" decoding="async">HTML5</span>
+  <span><img src="https://skillicons.dev/icons?i=css" alt="" width="22" height="22" loading="lazy" decoding="async">CSS3</span>
+  <span><img src="https://skillicons.dev/icons?i=js" alt="" width="22" height="22" loading="lazy" decoding="async">JavaScript</span>
+</dd></div><div><dt class="mono" data-i18n="factOutput">EXAMPLE OUTPUT</dt><dd>Oliver Finn</dd></div></dl>
+</div>
+</section>
+<section class="next-step" data-case-reveal=""><div><p class="mono" data-i18n="tryKicker">ENOUGH TALKING</p><h2 data-i18n="tryTitle">See the idea<br/>in action.</h2></div><div class="next-actions"><a class="action action--dark" href="https://wellm3id08.github.io/MomentumBaby/"><span data-i18n="live">Try the live project</span><span>↗</span></a><a class="action action--outline" href="https://github.com/wellm3id08/MomentumBaby"><span data-i18n="source">Explore source code</span><span>↗</span></a></div><span aria-hidden="true" class="next-deco">MB!</span></section>
+</main>
+<footer class="case-footer"><a class="footer-back" data-project-back="true" href="#work"><span>←</span><span data-i18n="backFooter">Back to Nicolás' portfolio</span></a><span class="mono">CASE CLOSED / 001</span><a class="footer-top mono" href="#project-case-main">BACK TO TOP ↑</a></footer>
+</div>
+</template>
+
+  <footer class="site-footer section-wrap">
+    <a class="footer-mark" href="#home">N<span>.</span></a>
+    <p class="mono" data-i18n="footerLine">DESIGNED TO KEEP MOVING · BUILT BY NICOLÁS ÁLVAREZ</p>
+    <div class="footer-right mono"><span>© <span id="current-year"></span></span><a href="#home" data-i18n="backTop">BACK TO TOP ↑</a></div>
+  </footer>
+
+  <dialog class="overlay-dialog command-dialog" id="command-dialog" aria-labelledby="command-title">
+    <div class="command-box"><div class="dialog-topline mono"><span id="command-title" data-i18n="commandTitle">COMMAND CENTER</span><button class="dialog-close" type="button" data-close="command-dialog" aria-label="Close">×</button></div><label class="command-search"><span>⌕</span><input id="command-search" type="search" autocomplete="off" placeholder="Search a section or action…" aria-label="Search commands"><kbd>↵</kbd></label><div class="command-results" id="command-results" role="listbox" aria-label="Available commands"></div><div class="dialog-foot mono"><span>↑ ↓ NAVIGATE</span><span>↵ SELECT</span><span>ESC CLOSE</span></div></div>
+  </dialog>
+
+  <dialog class="overlay-dialog terminal-dialog" id="terminal-dialog" aria-labelledby="terminal-title">
+    <div class="terminal-window"><div class="terminal-window-bar"><div class="terminal-lights"><i></i><i></i><i></i></div><span class="mono" id="terminal-title">NICOLAS@PORTFOLIO — TERMINAL</span><button type="button" class="dialog-close" data-close="terminal-dialog" aria-label="Close terminal">×</button></div><div class="terminal-output mono" id="terminal-output" aria-live="polite"><p>RUNWAY / RUNTIME SHELL v2.0</p><p data-i18n="terminalWelcome">Type <b>help</b> to inspect the available commands.</p></div><form class="terminal-input-row mono" id="terminal-form"><label for="terminal-input">visitor@runway:~$</label><input id="terminal-input" name="command" autocomplete="off" spellcheck="false" aria-label="Terminal command"><span class="terminal-cursor"></span></form><div class="terminal-hint mono" data-i18n="terminalHint">TRY: help · about · projects · skills · contact · runway</div></div>
+  </dialog>
+
+  <dialog class="overlay-dialog cv-dialog" id="cv-dialog" aria-labelledby="cv-title">
+    <div class="cv-window"><div class="dialog-topline mono"><span data-i18n="cvPreview">CV / QUICK PROFILE</span><button type="button" class="dialog-close" data-close="cv-dialog" aria-label="Close CV">×</button></div><div class="cv-preview-content"><p class="section-index mono">NICOLÁS ÁLVAREZ / SEVILLE, ES</p><h2 id="cv-title">Web Application<br>Development Student</h2><p data-i18n="cvSummary">First-year student building practical web projects while developing foundations in programming, databases, markup languages and computer systems.</p><div class="cv-facts"><div><span data-i18n="cvStudy">STUDIES</span><strong data-i18n="cvStudyValue">Web Application Development · First year</strong></div><div><span data-i18n="cvCertificate">CERTIFICATE</span><strong>Cambridge English B1</strong></div><div><span data-i18n="cvExperience">TEAM EXPERIENCE</span><strong data-i18n="cvExperienceValue">AWS GameDay National Championship 2026 · Team participant</strong></div><div><span data-i18n="cvSkills">TECHNOLOGIES</span><strong>HTML5 · CSS3 · JavaScript · Java · Git · GitHub</strong></div></div><p class="cv-contact">nicolasalvareztrabajo@gmail.com · github.com/nalvarezdev · <span data-i18n="cvLocation">Seville, Spain</span></p><p class="cv-disclaimer mono" data-i18n="cvDisclaimer">DRAFT PROFILE — add your education centre, dates and further experience before using it as a formal CV.</p></div><div class="cv-window-actions"><button class="button button--dark" id="print-cv" type="button"><span data-i18n="cvPrint">Print / Save as PDF</span> ↗</button><span class="mono" data-i18n="cvPrintHint">Opens your browser's print dialog.</span></div></div>
+  </dialog>
+
+  <section class="print-cv" id="print-cv-sheet" aria-label="Printable CV">
+    <header><p>NICOLÁS ÁLVAREZ / SEVILLE, SPAIN</p><h1 data-i18n="cvTitle">Web Application Development Student</h1><p>nicolasalvareztrabajo@gmail.com · github.com/nalvarezdev</p></header>
+    <section><h2 data-i18n="cvPrintProfile">PROFILE</h2><p data-i18n="cvSummary">First-year student building practical web projects while developing foundations in programming, databases, markup languages and computer systems.</p></section>
+    <section><h2 data-i18n="cvPrintEducation">EDUCATION</h2><p data-i18n="cvStudyValue">Web Application Development · First year</p></section>
+    <section><h2 data-i18n="cvPrintExperience">ACTIVITY</h2><p data-i18n="cvExperienceValue">AWS GameDay National Championship 2026 · Team participant</p></section>
+    <section><h2 data-i18n="cvPrintCertificates">CERTIFICATIONS</h2><p>Cambridge English B1</p></section>
+    <section><h2 data-i18n="cvPrintSkills">TECHNICAL SKILLS</h2><p>HTML5 · CSS3 · JavaScript · Java · Git · GitHub</p></section>
+    <p class="cv-print-note" data-i18n="cvDisclaimer">DRAFT PROFILE — add your education centre, dates and further experience before using it as a formal CV.</p>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
-
 </html>
