@@ -1,35 +1,51 @@
-# 💼 Personal Portfolio
+# Nicolás Álvarez — Runway / Runtime
 
-Personal portfolio website of Nicolás Álvarez, a first-year Web Application Development student based in Seville. It brings together the projects I build while I learn, with links to the live demo and the source code of each one.
+A complete redesign of Nicolás's personal portfolio. Built with semantic HTML, native CSS and vanilla JavaScript; no frontend framework or build step is required.
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
+## Files
 
-🌐 **Live site:** https://nalvarezdev.github.io/personal-portfolio/
+- `index.html` — page structure, dialogs, printable CV and SVG hero illustration.
+- `style.css` — responsive visual system, motion, dark theme and print styles.
+- `script.js` — bilingual content, theme/language persistence, command palette, terminal, GitHub data, contact form, project case study and easter egg.
+- `recursos/` — supplied project artwork and original portfolio image. `momentumbaby.png` is used in the project presentation; the previous code photo is retained in the package but not used in the new hero.
 
-![Hero section of the portfolio](recursos/imagen_foto_hero.png)
+## Run locally
 
-## ✨ Features
+Open `index.html` directly in a modern browser, or use a local static server:
 
-- 🧭 Sticky navigation bar with anchor links and smooth scrolling.
-- 👋 Hero section with a short introduction and two calls to action.
-- 🗂️ Project cards with stack badges, a live demo link and a link to the source code.
-- 📱 Responsive layout built with CSS Grid and fluid sizes, from mobile to desktop.
-- 🌙 Dark theme driven by CSS custom properties (colors, type scale and spacing defined as design tokens).
-- ♿ Reduced motion respected for users who ask for it in their system settings.
+```bash
+python -m http.server 8000
+```
 
-## 🚀 Featured projects
+Then visit `http://localhost:8000`.
 
-| Project | Description | Stack | Links |
-|---|---|---|---|
-| 👶 MomentumBaby | Web app that generates a random baby name from the parameters you choose, for parents who can't agree on one. | HTML5, CSS3 | [Demo](https://wellm3id08.github.io/MomentumBaby/) · [Code](https://github.com/wellm3id08/MomentumBaby) |
+## Deploy to GitHub Pages
 
-More projects will be added as I finish them.
+Upload `index.html`, `style.css`, `script.js` and the complete `recursos/` folder to the root of the repository used by GitHub Pages. Keep the folder name and relative image paths unchanged. No build command is needed.
 
-## 🛠️ Built with
+## Included interactions
 
-Plain HTML and CSS. There is no framework, no build step and no dependencies to install.
+- English / Spanish switch; choice is remembered in local storage.
+- Light / dark theme; choice is remembered in local storage.
+- `Ctrl + K` (Windows/Linux) or `⌘ + K` (macOS) opens the command center.
+- Interactive terminal commands: `help`, `about`, `projects`, `skills`, `contact`, `cv`, `theme`, `language`, `easteregg`, `runway`, `clear`.
+- Project case-study dialog for MomentumBaby.
+- Technology explorer: select a tile to see how the tool is used in the current workflow.
+- GitHub public profile statistics and recent repositories fetched from the GitHub REST API. If the API is unavailable or rate-limited, the page displays a fallback state.
+- Printable CV preview. Select **Print / Save as PDF** to open the browser print dialog and choose “Save as PDF”. The CV is intentionally marked as a draft because the education centre, study dates and additional experience were not supplied.
+- Scroll reveal, route drawing, instrument motion and pointer tilt. Reduced-motion preferences are respected.
+- Easter egg: type `RUNWAY` anywhere outside a form field, or enter `easteregg` in the terminal.
 
-- **HTML5** for the structure, using semantic elements (`header`, `nav`, `main`, `section`, `article`).
-- **CSS3** organized with cascade layers (`reset`, `base`, `layout`,
+## Contact form activation (required)
+
+The contact form posts to FormSubmit's AJAX endpoint for `nicolasalvareztrabajo@gmail.com`. FormSubmit requires the address to be activated the first time: submit a test message from the published site, then open the activation email sent to that inbox and confirm the form. Until that is done, delivery is not fully enabled. See the [FormSubmit AJAX documentation](https://formsubmit.co/ajax-documentation) and [main documentation](https://formsubmit.co/documentation).
+
+The site itself does not store contact submissions or include an email password/API key. The form endpoint contains the public contact email already shown on the portfolio.
+
+## Before publishing
+
+1. Review the project description and links for MomentumBaby.
+2. Complete the CV with the education centre, study dates and any experience/certificates that should be listed. Do not treat the supplied draft as a final job-application CV yet.
+3. Submit a test contact message and activate FormSubmit as described above.
+4. Check the GitHub API panel after publishing; public API rate limits can temporarily prevent the live data from loading.
+5. Test the page at desktop and mobile widths, and with both themes and languages.
