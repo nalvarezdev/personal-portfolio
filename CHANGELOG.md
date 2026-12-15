@@ -112,3 +112,17 @@ The previous visual pass focused on the main portfolio page and left the embedde
 # V5.1
 - Fixed the logbook layout: entries no longer collapse into a narrow column.
 - Runway mode (type "runway" or use the terminal command) reworked as an airfield at night: brighter palette, glowing headings and cards, white edge lights with a sweeping "rabbit" strobe on both sides, blue taxiway lights under the header, and a 4-light PAPI indicator that changes with scroll position. Triggering it again turns it off.
+
+# V6 — minimal pass
+- Removed the pointer glow, the hero photo, the top progress line, the timeline line, the grain texture and all text shadows.
+- Fixed over-tight letter spacing that made headings look blurred and glued words together.
+- Hero is now plain and left-aligned; numbers in a hairline row.
+
+# V6.1
+- New "Find me online" section (GitHub and email active). LinkedIn and Ko-fi rows are ready but hidden: paste the URL in `index.html`, section `#social`, and remove the `hidden` attribute.
+
+# V6.2
+- Icons added to the social rows (GitHub, email; LinkedIn and Ko-fi ready for when their links are added).
+
+# V6.3
+- Contact form no longer depends on FormSubmit (it hung on "sending" when the page was opened from a file or before activation). Pressing send now opens Gmail's compose window in a new tab with recipient, subject and message filled in; if the browser blocks the pop-up it falls back to the default mail app.
