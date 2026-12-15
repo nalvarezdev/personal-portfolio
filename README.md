@@ -20,10 +20,6 @@ The old `projects/momentumbaby/` address is retained only as a compatibility red
 ├── assets/
 │   ├── favicon.svg
 │   ├── og-cover.svg
-│   ├── flight-map.svg
-│   ├── interest-aviation.svg
-│   ├── interest-automotive.svg
-│   └── interest-physics.svg
 ├── recursos/
 │   ├── imagen_foto_hero.png
 │   └── momentumbaby.png

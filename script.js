@@ -9,7 +9,7 @@
 
   const copy = {
     en: {
-      skip: 'Skip to content', flightAlt: 'A navigation chart with a commercial airliner following a route.', aviationAlt: 'A passenger airliner following a mapped route.', automotiveAlt: 'A car silhouette with a telemetry trace.', physicsAlt: 'A mathematical graph showing a curve and vector.', openProjectAlt: 'Open the MomentumBaby project experience.', projectUnavailable: 'This project experience is temporarily unavailable.', navWork: 'Work', navLogbook: 'Logbook', navToolkit: 'Toolkit', navAbout: 'About', navContact: 'Contact', navCV: 'CV', command: 'Command',
+      skip: 'Skip to content', flightAlt: 'A navigation chart with a commercial airliner following a route.', aviationAlt: 'A passenger airliner following a mapped route.', automotiveAlt: 'A car silhouette with a telemetry trace.', physicsAlt: 'A mathematical graph showing a curve and vector.', openProjectAlt: 'Open the MomentumBaby project experience.', projectUnavailable: 'This project experience is temporarily unavailable.', navWork: 'Work', navLogbook: 'Logbook', navToolkit: 'Toolkit', navAbout: 'About', navContact: 'Contact', navCV: 'CV', statYear: 'Year of Web Development studies', statProject: 'Project published', statAws: 'AWS GameDay National Championship', sideRole: 'Web Application Development student', sidePitch: 'I build practical web projects and keep learning how things work. Based in Seville.', todAuto: 'AUTO', todDay: 'DAYTIME', todGolden: 'GOLDEN HOUR', todNight: 'NIGHT', themeAutoMsg: 'Theme follows your local time.', themeLightMsg: 'Light theme.', themeDarkMsg: 'Dark theme.',
       heroKicker: 'DAW STUDENT / PERSONAL ARCHIVE', heroLocation: 'SEVILLE, ES · 37°23′N', heroIntro: 'Nicolás Álvarez · Developer in progress', heroLine1: 'Curious', heroLine2: 'by design.', heroDescription: 'I build web experiences, take things apart to understand how they work, and turn what I learn into something useful.', heroWork: 'Explore selected work', heroTerminal: 'Open terminal', heroFootnote: 'LEARNING BY BUILDING — SINCE DAY ONE', artTitle: 'FIG. 01 / A STUDY IN MOTION', systemReady: 'SYSTEM READY', artNote: 'A PERSONAL FLIGHT PLAN', scrollCue: 'SCROLL TO EXPLORE', heroNote: 'No autopilot. Just curiosity.',
       workTitle: 'Selected work<span class="heading-mark">.</span>', workAside: 'One documented project so far. Each piece gets its own space, not just another card.', projectStatus: 'LIVE PROJECT', projectKicker: 'A SMALL IDEA WITH A HUMAN PROBLEM', projectDescription: 'A name generator that turns a difficult decision into a playful moment. Choose your parameters and let a random suggestion break the tie.', liveDemo: 'Live demo', sourceCode: 'Source code', readCase: 'Enter the project experience', projectNote: 'Small idea. Clear purpose. Real interaction.', workCounter: '01 PROJECT DOCUMENTED', workNext: 'THE NEXT ONE WILL HAVE ITS OWN WORLD ↗',
       logbookTitle: 'Progress, not polish<span class="heading-mark">.</span>', logbookAside: 'The milestones that are part of the journey so far.', studyType: 'STUDIES', studyTitle: 'Web Application Development', studyText: 'First-year student. Current subjects include programming, databases, markup languages and computer systems.', awsType: 'TEAM CHALLENGE', awsTitle: 'AWS GameDay National Championship 2026', awsText: 'Took part with a team of classmates, solving cloud challenges on AWS.', englishType: 'CERTIFICATE', englishText: 'Certified B1 level in English.', logbookStamp: 'A record of what I learn, not a list of claims.',
@@ -18,7 +18,6 @@
       githubTitle: 'Open-source footprint<span class="heading-mark">.</span>', githubLive: 'PUBLIC GITHUB DATA', githubLoading: 'CONNECTING…', githubRepos: 'PUBLIC REPOS', githubFollowers: 'FOLLOWERS', githubSince: 'MEMBER SINCE', githubRecent: 'RECENT PUBLIC REPOSITORIES', githubLoadingRepos: 'Fetching public repositories…', githubFootnote: 'Live information from GitHub’s public API. No made-up activity score.', githubUnavailable: 'GitHub data is temporarily unavailable. Visit the profile for the latest information.', githubNoRepos: 'No public repositories found.', githubUpdated: 'UPDATED {date}',
       contactLine1: 'Have something', contactLine2: 'in mind', contactText: 'A project, an opportunity, a question or just a good conversation. My inbox is open.', formHeading: 'SEND A TRANSMISSION', formName: 'Your name', formEmail: 'Your email', formMessage: 'Message', formSend: 'Send message', formPrivacy: 'Your details are only used to reply to this message.', formService: 'First-time FormSubmit activation may be required.', formSending: 'SENDING…', formSent: 'MESSAGE SENT. THANK YOU — I WILL GET BACK TO YOU.', formError: `Something went wrong. Email me directly at ${EMAIL}`, formValidation: 'Please complete all fields with a valid email address.', placeholderName: 'Jane Doe', placeholderEmail: 'jane@example.com', placeholderMessage: 'Tell me what you are thinking…',
       footerLine: 'DESIGNED TO KEEP MOVING · BUILT BY NICOLÁS ÁLVAREZ', backTop: 'BACK TO TOP ↑',
-      commandTitle: 'COMMAND CENTER', commandPlaceholder: 'Search a section or action…', commandNoResults: 'No matching commands.', commandHints: ['GO TO / WORK', 'GO TO / LOGBOOK', 'GO TO / TOOLKIT', 'GO TO / ABOUT', 'GO TO / CONTACT', 'OPEN / TERMINAL', 'OPEN / CV', 'ACTION / THEME', 'ACTION / LANGUAGE', 'OPEN / MOMENTUMBABY CASE'],
       terminalWelcome: 'Type help to inspect the available commands.', terminalHint: 'TRY: help · about · projects · skills · contact · runway', terminalHelp: 'Commands: help, about, projects, project, skills, contact, cv, theme, language, runway, clear.', terminalAbout: 'I am Nicolás, a Web Application Development student in Seville. I like building things and understanding how they work.', terminalProjects: 'PROJECT 001 — MomentumBaby: a baby-name generator based on parameters selected by the user.', terminalSkills: 'CURRENT TOOLKIT — HTML5 / CSS3 / JavaScript / Java / Git / GitHub.', terminalContact: `EMAIL — ${EMAIL}`, terminalCV: 'Opening the quick CV preview.', terminalTheme: 'Theme changed.', terminalLanguage: 'Language changed.', terminalEaster: 'RUNWAY LIGHTS ON. You found the hidden mode.', terminalUnknown: 'Command not recognised. Type help to see what is available.',
       cvPreview: 'CV / QUICK PROFILE', cvSummary: 'First-year student building practical web projects while developing foundations in programming, databases, markup languages and computer systems.', cvStudy: 'STUDIES', cvStudyValue: 'Web Application Development · First year', cvCertificate: 'CERTIFICATE', cvExperience: 'TEAM EXPERIENCE', cvExperienceValue: 'AWS GameDay National Championship 2026 · Team participant', cvSkills: 'TECHNOLOGIES', cvLocation: 'Seville, Spain', cvDisclaimer: 'PREVIEW ONLY — add your education centre, dates and further experience before using this as a formal CV.', cvPrint: 'Print / Save as PDF', cvPrintHint: 'Opens your browser’s print dialog.', cvTitle: 'Web Application Development Student', cvPrintProfile: 'PROFILE', cvPrintEducation: 'EDUCATION', cvPrintExperience: 'ACTIVITY', cvPrintCertificates: 'CERTIFICATIONS', cvPrintSkills: 'TECHNICAL SKILLS',
 
@@ -28,7 +27,7 @@
       buildStamp: 'BUILD NOTES', buildEyebrow: 'THE PROJECT, WITHOUT THE FLUFF', buildTitle: 'A focused web experiment.', buildText: 'The scope is deliberately clear: a browser-based experience that accepts user-selected parameters and returns a random baby-name suggestion.', factType: 'PROJECT TYPE', factTypeValue: 'Interactive web application', factPurpose: 'PURPOSE', factPurposeValue: 'Random baby-name generation', factStack: 'TECHNOLOGIES', factOutput: 'EXAMPLE OUTPUT', tryKicker: 'ENOUGH TALKING', tryTitle: 'See the idea<br>in action.', backFooter: "Back to Nicolás' portfolio",
     },
     es: {
-      skip: 'Saltar al contenido', flightAlt: 'Carta de navegación con un avión comercial siguiendo una ruta.', aviationAlt: 'Un avión de pasajeros siguiendo una ruta trazada.', automotiveAlt: 'Silueta de un coche con una señal de telemetría.', physicsAlt: 'Gráfico matemático con una curva y un vector.', openProjectAlt: 'Abrir la experiencia del proyecto MomentumBaby.', projectUnavailable: 'Esta experiencia de proyecto no está disponible temporalmente.', navWork: 'Proyectos', navLogbook: 'Bitácora', navToolkit: 'Herramientas', navAbout: 'Sobre mí', navContact: 'Contacto', navCV: 'CV', command: 'Comandos',
+      skip: 'Saltar al contenido', flightAlt: 'Carta de navegación con un avión comercial siguiendo una ruta.', aviationAlt: 'Un avión de pasajeros siguiendo una ruta trazada.', automotiveAlt: 'Silueta de un coche con una señal de telemetría.', physicsAlt: 'Gráfico matemático con una curva y un vector.', openProjectAlt: 'Abrir la experiencia del proyecto MomentumBaby.', projectUnavailable: 'Esta experiencia de proyecto no está disponible temporalmente.', navWork: 'Proyectos', navLogbook: 'Bitácora', navToolkit: 'Herramientas', navAbout: 'Sobre mí', navContact: 'Contacto', navCV: 'CV', statYear: 'Curso de Desarrollo Web', statProject: 'Proyecto publicado', statAws: 'AWS GameDay Campeonato Nacional', sideRole: 'Estudiante de Desarrollo de Aplicaciones Web', sidePitch: 'Creo proyectos web prácticos y sigo aprendiendo cómo funciona todo. Desde Sevilla.', todAuto: 'AUTO', todDay: 'DÍA', todGolden: 'HORA DORADA', todNight: 'NOCHE', themeAutoMsg: 'El tema sigue tu hora local.', themeLightMsg: 'Tema claro.', themeDarkMsg: 'Tema oscuro.',
       heroKicker: 'ESTUDIANTE DAW / ARCHIVO PERSONAL', heroLocation: 'SEVILLA, ES · 37°23′N', heroIntro: 'Nicolás Álvarez · Desarrollador en construcción', heroLine1: 'Curiosidad', heroLine2: 'por diseño.', heroDescription: 'Construyo experiencias web, desmonto ideas para entender cómo funcionan y convierto lo que aprendo en algo útil.', heroWork: 'Explorar proyectos', heroTerminal: 'Abrir terminal', heroFootnote: 'APRENDER CONSTRUYENDO — DESDE EL PRIMER DÍA', artTitle: 'FIG. 01 / UN ESTUDIO EN MOVIMIENTO', systemReady: 'SISTEMA LISTO', artNote: 'UN PLAN DE VUELO PERSONAL', scrollCue: 'DESLIZA PARA EXPLORAR', heroNote: 'Sin piloto automático. Solo curiosidad.',
       workTitle: 'Proyectos seleccionados<span class="heading-mark">.</span>', workAside: 'Un proyecto documentado hasta ahora. Cada trabajo tendrá su propio espacio, no otra tarjeta más.', projectStatus: 'PROYECTO PUBLICADO', projectKicker: 'UNA IDEA PEQUEÑA CON UN PROBLEMA HUMANO', projectDescription: 'Un generador de nombres que convierte una decisión difícil en un momento más divertido. Elige tus parámetros y deja que una sugerencia aleatoria deshaga el empate.', liveDemo: 'Demo en vivo', sourceCode: 'Código fuente', readCase: 'Entrar en la experiencia del proyecto', projectNote: 'Idea pequeña. Propósito claro. Interacción real.', workCounter: '01 PROYECTO DOCUMENTADO', workNext: 'EL PRÓXIMO TENDRÁ SU PROPIO UNIVERSO ↗',
       logbookTitle: 'Progreso, no apariencia<span class="heading-mark">.</span>', logbookAside: 'Los hitos que forman parte del camino hasta ahora.', studyType: 'ESTUDIOS', studyTitle: 'Desarrollo de Aplicaciones Web', studyText: 'Estudiante de primer curso. Entre las asignaturas actuales están programación, bases de datos, lenguajes de marcas y sistemas informáticos.', awsType: 'RETO EN EQUIPO', awsTitle: 'Campeonato Nacional AWS GameDay 2026', awsText: 'Participé con un equipo de compañeros resolviendo retos de computación en la nube con AWS.', englishType: 'CERTIFICADO', englishText: 'Nivel B1 de inglés certificado.', logbookStamp: 'Un registro de lo que aprendo, no una lista de afirmaciones.',
@@ -37,7 +36,6 @@
       githubTitle: 'Huella de código abierto<span class="heading-mark">.</span>', githubLive: 'DATOS PÚBLICOS DE GITHUB', githubLoading: 'CONECTANDO…', githubRepos: 'REPOS PÚBLICOS', githubFollowers: 'SEGUIDORES', githubSince: 'MIEMBRO DESDE', githubRecent: 'REPOSITORIOS PÚBLICOS RECIENTES', githubLoadingRepos: 'Consultando repositorios públicos…', githubFootnote: 'Información en directo desde la API pública de GitHub. Sin puntuaciones de actividad inventadas.', githubUnavailable: 'Los datos de GitHub no están disponibles temporalmente. Visita el perfil para consultar la información actualizada.', githubNoRepos: 'No se han encontrado repositorios públicos.', githubUpdated: 'ACTUALIZADO {date}',
       contactLine1: '¿Tienes algo', contactLine2: 'en mente', contactText: 'Un proyecto, una oportunidad, una pregunta o simplemente una buena conversación. Mi bandeja está abierta.', formHeading: 'ENVIAR UN MENSAJE', formName: 'Tu nombre', formEmail: 'Tu email', formMessage: 'Mensaje', formSend: 'Enviar mensaje', formPrivacy: 'Tus datos solo se utilizarán para responder a este mensaje.', formService: 'Puede ser necesario activar FormSubmit la primera vez.', formSending: 'ENVIANDO…', formSent: 'MENSAJE ENVIADO. ¡GRACIAS! ME PONDRÉ EN CONTACTO.', formError: `Algo ha fallado. Escríbeme directamente a ${EMAIL}`, formValidation: 'Completa todos los campos e introduce un email válido.', placeholderName: 'Tu nombre', placeholderEmail: 'tu@email.com', placeholderMessage: 'Cuéntame qué tienes en mente…',
       footerLine: 'DISEÑADO PARA SEGUIR EN MOVIMIENTO · CREADO POR NICOLÁS ÁLVAREZ', backTop: 'VOLVER ARRIBA ↑',
-      commandTitle: 'CENTRO DE COMANDOS', commandPlaceholder: 'Busca una sección o acción…', commandNoResults: 'No hay comandos coincidentes.', commandHints: ['IR A / PROYECTOS', 'IR A / BITÁCORA', 'IR A / HERRAMIENTAS', 'IR A / SOBRE MÍ', 'IR A / CONTACTO', 'ABRIR / TERMINAL', 'ABRIR / CV', 'ACCIÓN / TEMA', 'ACCIÓN / IDIOMA', 'ABRIR / CASO MOMENTUMBABY'],
       terminalWelcome: 'Escribe help para consultar los comandos disponibles.', terminalHint: 'PRUEBA: help · about · projects · skills · contact · runway', terminalHelp: 'Comandos: help, about, projects, project, skills, contact, cv, theme, language, runway, clear.', terminalAbout: 'Soy Nicolás, estudiante de Desarrollo de Aplicaciones Web en Sevilla. Me gusta construir cosas y entender cómo funcionan.', terminalProjects: 'PROYECTO 001 — MomentumBaby: generador de nombres de bebé según los parámetros elegidos por el usuario.', terminalSkills: 'HERRAMIENTAS ACTUALES — HTML5 / CSS3 / JavaScript / Java / Git / GitHub.', terminalContact: `EMAIL — ${EMAIL}`, terminalCV: 'Abriendo la vista previa del CV.', terminalTheme: 'Tema cambiado.', terminalLanguage: 'Idioma cambiado.', terminalEaster: 'LUCES DE PISTA ACTIVADAS. Has encontrado el modo secreto.', terminalUnknown: 'No reconozco ese comando. Escribe help para consultar los comandos disponibles.',
       cvPreview: 'CV / PERFIL RÁPIDO', cvSummary: 'Estudiante de primer curso que desarrolla proyectos web prácticos mientras construye una base en programación, bases de datos, lenguajes de marcas y sistemas informáticos.', cvStudy: 'ESTUDIOS', cvStudyValue: 'Desarrollo de Aplicaciones Web · Primer curso', cvCertificate: 'CERTIFICADO', cvExperience: 'EXPERIENCIA EN EQUIPO', cvExperienceValue: 'Campeonato Nacional AWS GameDay 2026 · Participante en equipo', cvSkills: 'TECNOLOGÍAS', cvLocation: 'Sevilla, España', cvDisclaimer: 'SOLO VISTA PREVIA — añade tu centro educativo, fechas y más experiencia antes de utilizarlo como CV formal.', cvPrint: 'Imprimir / Guardar como PDF', cvPrintHint: 'Abre el diálogo de impresión del navegador.', cvTitle: 'Estudiante de Desarrollo de Aplicaciones Web', cvPrintProfile: 'PERFIL', cvPrintEducation: 'FORMACIÓN', cvPrintExperience: 'ACTIVIDAD', cvPrintCertificates: 'CERTIFICADOS', cvPrintSkills: 'COMPETENCIAS TÉCNICAS',
 
@@ -70,8 +68,7 @@
   const state = {
     language: document.documentElement.lang === 'es' ? 'es' : 'en',
     theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
-    commandIndex: 0,
-    commandMatches: [],
+    themeMode: 'auto',
     toastTimer: null,
     githubLoaded: false,
     activeTool: null,
@@ -110,6 +107,7 @@
       const value = copy[language][element.dataset.i18nAriaLabel];
       if (value !== undefined) element.setAttribute('aria-label', value);
     });
+    refreshTheme();
     $('#language-toggle').textContent = language === 'en' ? 'ES' : 'EN';
     $('#language-toggle').setAttribute('aria-label', language === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés');
     const projectLanguageToggle = $('#project-language-toggle');
@@ -117,24 +115,43 @@
       projectLanguageToggle.textContent = language === 'en' ? 'ES' : 'EN';
       projectLanguageToggle.setAttribute('aria-label', language === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés');
     }
-    $('#command-search').placeholder = t('commandPlaceholder');
     if (state.activeTool) renderToolDetail(state.activeTool);
-    renderCommandItems($('#command-search').value);
     if (state.githubLoaded) loadGithubData(true);
     else $('#github-updated').textContent = t('githubLoading');
     if (state.activeProject === 'momentumbaby') document.title = language === 'es' ? 'MomentumBaby — Proyecto 001 | Nicolás Álvarez' : 'MomentumBaby — Project 001 | Nicolás Álvarez';
   }
 
-  function applyTheme(theme) {
+  function refreshTheme() {
+    const root = document.documentElement;
+    const tod = window.portfolioTod(new Date());
+    const theme = state.themeMode === 'auto' ? tod.theme : state.themeMode;
     state.theme = theme;
-    document.documentElement.dataset.theme = theme;
-    safeSet(STORAGE.theme, theme);
+    root.dataset.theme = theme;
+    if (state.themeMode === 'auto') root.dataset.tod = tod.phase; else delete root.dataset.tod;
     $('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#15191a' : '#eee9df');
-    $('#theme-toggle').setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    const button = $('#theme-toggle');
+    button.dataset.mode = state.themeMode;
+    button.setAttribute('aria-label', state.language === 'es' ? 'Cambiar tema (automático, claro u oscuro)' : 'Change theme (auto, light or dark)');
+    const readout = $('#tod-readout');
+    if (readout) {
+      const phase = { day: 'todDay', golden: 'todGolden', night: 'todNight' }[tod.phase];
+      const clock = new Date().toLocaleTimeString(state.language === 'es' ? 'es-ES' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
+      readout.textContent = state.themeMode === 'auto' ? `${t('todAuto')} · ${t(phase)} · ${clock}` : `${state.themeMode === 'dark' ? t('todNight') : t('todDay')} · ${clock}`;
+    }
+  }
+
+  function applyThemeMode(mode) {
+    state.themeMode = mode;
+    safeSet(STORAGE.theme, mode);
+    refreshTheme();
   }
 
   function toggleLanguage() { applyLanguage(state.language === 'en' ? 'es' : 'en'); }
-  function toggleTheme() { applyTheme(state.theme === 'light' ? 'dark' : 'light'); }
+  function toggleTheme() {
+    const next = { auto: 'light', light: 'dark', dark: 'auto' }[state.themeMode];
+    applyThemeMode(next);
+    showToast(t({ auto: 'themeAutoMsg', light: 'themeLightMsg', dark: 'themeDarkMsg' }[next]));
+  }
 
   function showToast(message) {
     const toast = $('#toast');
@@ -152,7 +169,6 @@
 
   function navigateTo(id) {
     closeMenu();
-    closeDialog('command-dialog');
     if (state.activeProject) {
       history.replaceState(null, '', `${location.pathname}${location.search}#${id}`);
       closeProjectView({ restore: false });
@@ -233,18 +249,6 @@
         auraFrame = 0;
       });
     }, { passive: true });
-    const art = $('#hero-art');
-    art.addEventListener('pointermove', (event) => {
-      const rect = art.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      art.style.setProperty('--tilt-x', `${x * 2.4}deg`);
-      art.style.setProperty('--tilt-y', `${-y * 2.4}deg`);
-    });
-    art.addEventListener('pointerleave', () => {
-      art.style.setProperty('--tilt-x', '0deg');
-      art.style.setProperty('--tilt-y', '0deg');
-    });
   }
 
   function openDialog(dialog, focusSelector = null) {
@@ -319,7 +323,6 @@
   }
 
   function openProject(slug, options = {}) {
-    closeDialog('command-dialog');
     closeDialog('terminal-dialog');
     renderProject(slug, options);
   }
@@ -394,64 +397,6 @@
     if (location.hash === PROJECT_HASH) renderProject('momentumbaby', { push: false, restoreY: 0 });
   }
 
-  const commandActions = [
-    { key: 'work', section: 'work', action: () => navigateTo('work') },
-    { key: 'logbook', section: 'logbook', action: () => navigateTo('logbook') },
-    { key: 'toolkit', section: 'toolkit', action: () => navigateTo('toolkit') },
-    { key: 'about', section: 'about', action: () => navigateTo('about') },
-    { key: 'contact', section: 'contact', action: () => navigateTo('contact') },
-    { key: 'terminal', hint: 5, action: () => openTerminal() },
-    { key: 'cv', hint: 6, action: () => openDialog($('#cv-dialog')) },
-    { key: 'theme', hint: 7, action: () => { toggleTheme(); showToast(t('terminalTheme')); } },
-    { key: 'language', hint: 8, action: () => toggleLanguage() },
-    { key: 'momentumbaby', hint: 9, action: () => openProject('momentumbaby') }
-  ];
-  const commandLabels = {
-    en: ['Selected work', 'Logbook / milestones', 'Technology toolkit', 'About / interests', 'Contact Nicolás', 'Open interactive terminal', 'Open CV preview', 'Toggle light / dark theme', 'Switch English / Spanish', 'Open MomentumBaby case study'],
-    es: ['Proyectos seleccionados', 'Bitácora / trayectoria', 'Herramientas tecnológicas', 'Sobre mí / intereses', 'Contactar con Nicolás', 'Abrir terminal interactiva', 'Abrir vista previa del CV', 'Cambiar tema claro / oscuro', 'Cambiar español / inglés', 'Abrir caso MomentumBaby']
-  };
-
-  function renderCommandItems(filter = '') {
-    const list = $('#command-results');
-    if (!list) return;
-    const query = filter.trim().toLowerCase();
-    state.commandMatches = commandActions.map((item, index) => ({ ...item, index, label: commandLabels[state.language][index] }))
-      .filter((item) => `${item.label} ${item.key}`.toLowerCase().includes(query));
-    list.replaceChildren();
-    if (!state.commandMatches.length) {
-      const empty = document.createElement('p'); empty.className = 'command-empty'; empty.textContent = t('commandNoResults'); list.append(empty); return;
-    }
-    state.commandIndex = Math.min(state.commandIndex, state.commandMatches.length - 1);
-    state.commandMatches.forEach((item, index) => {
-      const button = document.createElement('button');
-      button.type = 'button'; button.className = 'command-item'; button.setAttribute('role', 'option');
-      button.setAttribute('aria-selected', String(index === state.commandIndex));
-      const label = document.createElement('span'); label.className = 'command-item-label'; label.textContent = item.label;
-      const hint = document.createElement('span'); hint.className = 'command-item-hint'; hint.textContent = t('commandHints')[item.hint ?? item.index] || '';
-      button.append(label, hint);
-      button.addEventListener('click', () => { closeDialog('command-dialog'); item.action(); });
-      list.append(button);
-    });
-  }
-
-  function openCommandCenter() {
-    closeMenu();
-    state.commandIndex = 0;
-    $('#command-search').value = '';
-    renderCommandItems();
-    openDialog($('#command-dialog'), '#command-search');
-  }
-
-  function moveCommandSelection(direction) {
-    const items = $$('.command-item', $('#command-results'));
-    if (!items.length) return;
-    state.commandIndex = (state.commandIndex + direction + items.length) % items.length;
-    items.forEach((item, index) => item.setAttribute('aria-selected', String(index === state.commandIndex)));
-    items[state.commandIndex].scrollIntoView({ block: 'nearest' });
-  }
-
-  function selectCommand() { $$('.command-item', $('#command-results'))[state.commandIndex]?.click(); }
-
   function terminalPrint(message, type = 'normal') {
     const line = document.createElement('p');
     if (type === 'strong') { const strong = document.createElement('b'); strong.textContent = message; line.append(strong); }
@@ -461,9 +406,10 @@
   }
 
   function activateSecret() {
-    document.body.classList.toggle('secret-mode');
-    terminalPrint(t('terminalEaster'), 'strong');
-    showToast(t('terminalEaster'));
+    const on = document.body.classList.toggle('secret-mode');
+    const message = on ? t('terminalEaster') : (state.language === 'es' ? 'Luces de pista apagadas.' : 'Runway lights off.');
+    terminalPrint(message, 'strong');
+    showToast(message);
   }
 
   function executeTerminal(rawCommand) {
@@ -488,29 +434,17 @@
   }
 
   function openTerminal() {
-    closeDialog('command-dialog');
     openDialog($('#terminal-dialog'), '#terminal-input');
   }
 
   function initTerminalAndCommands() {
-    $('#command-open').addEventListener('click', openCommandCenter);
     $('#terminal-open').addEventListener('click', openTerminal);
-    $('#command-search').addEventListener('input', (event) => { state.commandIndex = 0; renderCommandItems(event.target.value); });
-    $('#command-search').addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowDown') { event.preventDefault(); moveCommandSelection(1); }
-      if (event.key === 'ArrowUp') { event.preventDefault(); moveCommandSelection(-1); }
-      if (event.key === 'Enter') { event.preventDefault(); selectCommand(); }
-    });
     $('#terminal-form').addEventListener('submit', (event) => {
       event.preventDefault();
       const input = $('#terminal-input'); const command = input.value;
       input.value = ''; executeTerminal(command);
     });
     document.addEventListener('keydown', (event) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        if ($('#command-dialog').open) closeDialog('command-dialog'); else openCommandCenter();
-      }
       if (event.key === 'Escape') {
         const openOverlay = $('.overlay-dialog[open]');
         if (openOverlay) {
@@ -527,6 +461,27 @@
       dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
     });
     $$('[data-close]').forEach((button) => button.addEventListener('click', () => closeDialog(button.dataset.close)));
+  }
+
+  function initRunway() {
+    ['l', 'r'].forEach((side) => {
+      const rail = document.createElement('div');
+      rail.className = `runway-rail runway-rail--${side}`; rail.setAttribute('aria-hidden', 'true');
+      document.body.append(rail);
+    });
+    const papi = document.createElement('div');
+    papi.className = 'papi'; papi.setAttribute('aria-hidden', 'true');
+    papi.innerHTML = '<i></i><i></i><i></i><i></i>';
+    document.body.append(papi);
+    const update = () => {
+      if (!document.body.classList.contains('secret-mode')) return;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const fraction = max > 0 ? scrollY / max : 0;
+      const whites = 4 - Math.round(fraction * 4);
+      papi.querySelectorAll('i').forEach((light, index) => light.classList.toggle('is-white', index < whites));
+    };
+    addEventListener('scroll', update, { passive: true });
+    new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
   function initEasterEgg() {
@@ -684,9 +639,10 @@
     const savedLanguage = safeGet(STORAGE.language);
     const savedTheme = safeGet(STORAGE.theme);
     if (savedLanguage === 'es' || savedLanguage === 'en') state.language = savedLanguage;
-    if (savedTheme === 'light' || savedTheme === 'dark') state.theme = savedTheme;
-    applyTheme(state.theme);
+    state.themeMode = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'auto';
     applyLanguage(state.language);
+    refreshTheme();
+    setInterval(refreshTheme, 60000);
     $('#current-year').textContent = new Date().getFullYear();
     initReveal();
     initScrollEffects();
@@ -696,6 +652,7 @@
     initProjectRouting();
     initTerminalAndCommands();
     initEasterEgg();
+    initRunway();
     initContactForm();
     loadGithubData();
   }

@@ -14,14 +14,28 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     (() => {
+      // Approximate sunrise/sunset from the visitor's local clock and the time of year.
+      window.portfolioTod = (date) => {
+        const start = new Date(date.getFullYear(), 0, 0);
+        const day = Math.floor((date - start) / 864e5);
+        const season = Math.cos(2 * Math.PI * (day - 172) / 365);
+        const rise = 7.2 - 1.0 * season;
+        const set = 19.2 + 1.8 * season;
+        const h = date.getHours() + date.getMinutes() / 60;
+        if (h >= rise + 1 && h < set - 1) return { phase: 'day', theme: 'dark' };
+        if ((h >= rise - .5 && h < rise + 1) || (h >= set - 1 && h < set + .5)) return { phase: 'golden', theme: 'dark' };
+        return { phase: 'night', theme: 'dark' };
+      };
       try {
-        const theme = localStorage.getItem('portfolio-theme');
+        const saved = localStorage.getItem('portfolio-theme');
         const language = localStorage.getItem('portfolio-language');
-        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-        if (language === 'es' || language === 'en') document.documentElement.lang = language;
+        const root = document.documentElement;
+        if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+        else { const tod = window.portfolioTod(new Date()); root.dataset.theme = tod.theme; root.dataset.tod = tod.phase; }
+        if (language === 'es' || language === 'en') root.lang = language;
       } catch (_) {}
     })();
   </script>
@@ -45,11 +59,9 @@
       <button class="nav-cv" id="cv-open" type="button"><span data-i18n="navCV">CV</span><span aria-hidden="true">↗</span></button>
     </nav>
     <div class="topbar-tools">
-      <button class="tool-button command-trigger" id="command-open" type="button" aria-label="Open command center">
-        <span data-i18n="command">Command</span><kbd>⌘ K</kbd>
-      </button>
+      <p class="tod-readout mono" id="tod-readout" aria-live="off"></p>
       <button class="tool-button tool-button--square" id="language-toggle" type="button" aria-label="Switch language">ES</button>
-      <button class="tool-button tool-button--square theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">
+      <button class="tool-button tool-button--square theme-toggle" id="theme-toggle" data-mode="auto" type="button" aria-label="Switch color theme">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2Z"/></svg>
       </button>
@@ -58,41 +70,24 @@
   </header>
 
   <main id="main">
-    <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
-      <div class="hero-topline mono">
-        <span><i class="live-dot"></i><span data-i18n="heroKicker">DAW STUDENT / PERSONAL ARCHIVE</span></span>
-        <span data-i18n="heroLocation">SEVILLE, ES · 37°23′N</span>
-      </div>
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroIntro">Nicolás Álvarez · Developer in progress</p>
-          <h1 id="hero-title"><span data-i18n="heroLine1">Curious</span><em data-i18n="heroLine2">by design.</em></h1>
-          <p class="hero-description" data-i18n="heroDescription">I build web experiences, take things apart to understand how they work, and turn what I learn into something useful.</p>
-          <div class="hero-actions">
-            <a class="button button--dark magnetic" href="#work"><span data-i18n="heroWork">Explore selected work</span><span class="button-arrow" aria-hidden="true">↗</span></a>
-            <button class="text-action" id="terminal-open" type="button"><span class="terminal-glyph">›_</span><span data-i18n="heroTerminal">Open terminal</span></button>
-          </div>
-          <div class="hero-meta mono">
-            <span>HTML / CSS / JS / JAVA</span>
-            <span data-i18n="heroFootnote">LEARNING BY BUILDING — SINCE DAY ONE</span>
-          </div>
+    <section class="hero5" id="home" aria-labelledby="hero-title">
+      <img class="hero5-bg" src="recursos/imagen_foto_hero.png" alt="" width="1280" height="724" fetchpriority="high">
+      <div class="hero5-inner section-wrap">
+        <p class="hero5-kicker mono"><i class="live-dot"></i><span data-i18n="heroIntro">Nicolás Álvarez · Developer in progress</span></p>
+        <h1 id="hero-title"><span data-i18n="heroLine1">Curious</span><em data-i18n="heroLine2">by design.</em></h1>
+        <p class="hero5-desc" data-i18n="heroDescription">I build web experiences, take things apart to understand how they work, and turn what I learn into something useful.</p>
+        <div class="hero5-actions">
+          <a class="button button--accent" href="#work"><span data-i18n="heroWork">Explore selected work</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+          <button class="button button--ghost" id="terminal-open" type="button"><span class="terminal-glyph">›_</span><span data-i18n="heroTerminal">Open terminal</span></button>
         </div>
-
-        <div class="hero-art" id="hero-art">
-          <div class="hero-art-top mono"><span data-i18n="artTitle">FIG. 01 / A STUDY IN MOTION</span><span class="hero-art-status"><i></i><span data-i18n="systemReady">SYSTEM READY</span></span></div>
-          <img class="flight-map" src="assets/flight-map.svg" alt="A custom navigation chart with a commercial airliner following a route" data-i18n-alt="flightAlt" width="760" height="580" fetchpriority="high">
-          <div class="hero-art-bottom mono"><span>01 / THINK</span><span>02 / MAKE</span><span>03 / REFINE</span></div>
-        </div>
+        <ul class="hero5-stats">
+          <li><strong>1º</strong><span data-i18n="statYear">Year of Web Development studies</span></li>
+          <li><strong>1</strong><span data-i18n="statProject">Project published</span></li>
+          <li><strong>B1</strong><span>Cambridge English</span></li>
+          <li><strong>2026</strong><span data-i18n="statAws">AWS GameDay National Championship</span></li>
+        </ul>
       </div>
-      <div class="hero-bottom mono"><span data-i18n="scrollCue">SCROLL TO EXPLORE</span><span class="scroll-line"></span><span aria-hidden="true">↓</span><span class="hero-bottom-note" data-i18n="heroNote">No autopilot. Just curiosity.</span></div>
     </section>
-
-    <div class="ticker" aria-label="Build, test, question, refine, repeat">
-      <div class="ticker-track" aria-hidden="true">
-        <span>BUILD <b>✳</b> TEST <b>✳</b> QUESTION <b>✳</b> REFINE <b>✳</b> REPEAT <b>✳</b></span>
-        <span>BUILD <b>✳</b> TEST <b>✳</b> QUESTION <b>✳</b> REFINE <b>✳</b> REPEAT <b>✳</b></span>
-      </div>
-    </div>
 
     <section class="work section-wrap section-block" id="work" aria-labelledby="work-title">
       <div class="section-heading" data-reveal>
@@ -163,21 +158,9 @@
     <section class="interests section-wrap section-block" id="about" aria-labelledby="about-title">
       <div class="interest-intro" data-reveal><p class="section-index mono" data-i18n="signalIndex">SIDE FREQUENCIES / 04</p><h2 id="about-title" data-i18n="signalTitle">Curiosity doesn't stay in one lane.</h2><p data-i18n="signalIntro">The things I like outside the browser often shape the way I look at problems inside it.</p></div>
       <div class="interest-grid">
-        <article class="interest-card interest-card--aviation" data-reveal>
-          <div class="interest-card-top mono"><span>01 / AVIATION</span><span>FLIGHT SYSTEMS</span></div>
-          <img class="interest-visual" src="assets/interest-aviation.svg" alt="Illustration of a commercial passenger aircraft following a flight path" data-i18n-alt="aviationAlt" width="360" height="190" loading="lazy">
-          <h3 data-i18n="interestAviation">Commercial aviation</h3><p data-i18n="interestAviationText">Routes, aircraft, systems and the engineering behind getting people across the world.</p>
-        </article>
-        <article class="interest-card interest-card--cars" data-reveal>
-          <div class="interest-card-top mono"><span>02 / AUTOMOTIVE</span><span>MECHANICS</span></div>
-          <img class="interest-visual" src="assets/interest-automotive.svg" alt="Illustration of a car with a telemetry trace" data-i18n-alt="automotiveAlt" width="360" height="190" loading="lazy">
-          <h3 data-i18n="interestCars">Automotive</h3><p data-i18n="interestCarsText">The design, mechanics and detail behind machines built to move.</p>
-        </article>
-        <article class="interest-card interest-card--physics" data-reveal>
-          <div class="interest-card-top mono"><span>03 / PHYSICS</span><span>MATHEMATICS</span></div>
-          <img class="interest-visual" src="assets/interest-physics.svg" alt="Mathematical graph with a curve and vector" data-i18n-alt="physicsAlt" width="360" height="190" loading="lazy">
-          <h3 data-i18n="interestPhysics">Physics & mathematics</h3><p data-i18n="interestPhysicsText">Patterns, models and the satisfaction of understanding why something works.</p>
-        </article>
+        <article class="interest-card" data-reveal><span class="interest-num">01</span><h3 data-i18n="interestAviation">Commercial aviation</h3><p data-i18n="interestAviationText">Routes, aircraft, systems and the engineering behind getting people across the world.</p></article>
+        <article class="interest-card" data-reveal><span class="interest-num">02</span><h3 data-i18n="interestCars">Automotive</h3><p data-i18n="interestCarsText">The design, mechanics and detail behind machines built to move.</p></article>
+        <article class="interest-card" data-reveal><span class="interest-num">03</span><h3 data-i18n="interestPhysics">Physics &amp; mathematics</h3><p data-i18n="interestPhysicsText">Patterns, models and the satisfaction of understanding why something works.</p></article>
       </div>
     </section>
 
@@ -191,6 +174,7 @@
       </div>
     </section>
 
+    <div class="contact-band">
     <section class="contact-section section-wrap section-block" id="contact" aria-labelledby="contact-title">
       <div class="contact-heading" data-reveal><p class="section-index mono">06 / OPEN CHANNEL</p><h2 id="contact-title"><span data-i18n="contactLine1">Have something</span><br><span data-i18n="contactLine2">in mind</span><span class="heading-mark">?</span></h2><p data-i18n="contactText">A project, an opportunity, a question or just a good conversation. My inbox is open.</p><div class="contact-coordinates mono"><span>EMAIL /</span><a href="mailto:nicolasalvareztrabajo@gmail.com">nicolasalvareztrabajo@gmail.com</a></div></div>
       <form class="contact-form" id="contact-form" action="https://formsubmit.co/ajax/nicolasalvareztrabajo@gmail.com" method="POST" novalidate data-reveal>
@@ -205,6 +189,7 @@
         <p class="form-service-note" data-i18n="formService">First-time FormSubmit activation may be required.</p>
       </form>
     </section>
+    </div>
   </main>
 
   <div id="project-host" hidden aria-label="Project experience"></div>
@@ -303,10 +288,6 @@
     <p class="mono" data-i18n="footerLine">DESIGNED TO KEEP MOVING · BUILT BY NICOLÁS ÁLVAREZ</p>
     <div class="footer-right mono"><span>© <span id="current-year"></span></span><a href="#home" data-i18n="backTop">BACK TO TOP ↑</a></div>
   </footer>
-
-  <dialog class="overlay-dialog command-dialog" id="command-dialog" aria-labelledby="command-title">
-    <div class="command-box"><div class="dialog-topline mono"><span id="command-title" data-i18n="commandTitle">COMMAND CENTER</span><button class="dialog-close" type="button" data-close="command-dialog" aria-label="Close">×</button></div><label class="command-search"><span>⌕</span><input id="command-search" type="search" autocomplete="off" placeholder="Search a section or action…" aria-label="Search commands"><kbd>↵</kbd></label><div class="command-results" id="command-results" role="listbox" aria-label="Available commands"></div><div class="dialog-foot mono"><span>↑ ↓ NAVIGATE</span><span>↵ SELECT</span><span>ESC CLOSE</span></div></div>
-  </dialog>
 
   <dialog class="overlay-dialog terminal-dialog" id="terminal-dialog" aria-labelledby="terminal-title">
     <div class="terminal-window"><div class="terminal-window-bar"><div class="terminal-lights"><i></i><i></i><i></i></div><span class="mono" id="terminal-title">NICOLAS@PORTFOLIO — TERMINAL</span><button type="button" class="dialog-close" data-close="terminal-dialog" aria-label="Close terminal">×</button></div><div class="terminal-output mono" id="terminal-output" aria-live="polite"><p>RUNWAY / RUNTIME SHELL v2.0</p><p data-i18n="terminalWelcome">Type <b>help</b> to inspect the available commands.</p></div><form class="terminal-input-row mono" id="terminal-form"><label for="terminal-input">visitor@runway:~$</label><input id="terminal-input" name="command" autocomplete="off" spellcheck="false" aria-label="Terminal command"><span class="terminal-cursor"></span></form><div class="terminal-hint mono" data-i18n="terminalHint">TRY: help · about · projects · skills · contact · runway</div></div>

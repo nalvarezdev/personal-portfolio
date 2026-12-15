@@ -96,3 +96,19 @@ The previous visual pass focused on the main portfolio page and left the embedde
 - The title's small external-arrow marker has been moved to the upper-right of the title block.
 - The case-study marquee now contains two identical groups, each with eight repeated phrases. The track moves by exactly one group width, at a constant linear speed, with no hover pause. This makes the loop seamless and gives it enough content for wide desktop viewports.
 - The case study remains mounted in the main document and keeps the existing in-page route.
+
+# V4 — sidebar layout, time-of-day theme
+- Desktop (>1100px): fixed left sidebar with name, role, one-line pitch, navigation, CV, language and theme controls. Below that width the original top bar and menu are kept.
+- Theme now has three modes (auto, light, dark), cycled by the theme button. Auto follows the visitor's local time and the time of year: light by day, a warm paper palette near sunrise and sunset, dark at night. A manual choice is saved and overrides auto.
+- Removed the command center (Ctrl/Cmd + K) and its styles, strings and handlers. The terminal remains.
+
+# V5 — dark editorial redesign
+- Navigation back on top (sidebar removed). Pill-style CV button.
+- New hero: full-bleed photo with dark overlay, large uppercase headline, two actions and four real figures. The marquee under the hero was removed.
+- All decorative SVG illustrations (flight map and interest drawings) removed; interests are now numbered cards. The favicon and social cover remain.
+- Rounded surfaces, Outfit typeface, full-width coloured contact band with the form on a dark card.
+- Auto theme is now always dark and shifts its accent with local time: orange by day, amber near sunrise/sunset, ice blue at night. Light and dark can still be forced with the theme button.
+
+# V5.1
+- Fixed the logbook layout: entries no longer collapse into a narrow column.
+- Runway mode (type "runway" or use the terminal command) reworked as an airfield at night: brighter palette, glowing headings and cards, white edge lights with a sweeping "rabbit" strobe on both sides, blue taxiway lights under the header, and a 4-light PAPI indicator that changes with scroll position. Triggering it again turns it off.
